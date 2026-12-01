@@ -188,7 +188,7 @@ Tried on the Lichii fork (Disney Dreamlight Valley: a frame counter watched to t
 
 ## Objects
 
-For a Unity or an Unreal game: the game's classes and objects, by name, with live values.
+For a Unity, an Unreal or an RE Engine game: the game's classes and objects, by name, with live values.
 
 The tab reads one file from the game's folder: the field map for a Unity game, the profile for an Unreal one. When it is not there the status line says so: press **Build map** and Breeze makes it, then the tab loads it. For a Unity game on a Switch that takes a few minutes, with the progress in the status line, and Breeze stops the game for the job; the Unreal profile takes seconds. The same button builds a file again, after asking.
 
@@ -227,6 +227,14 @@ On an emulator **Build map** makes the Unity function map too, which is where th
 - The cheats pick a set by its place in SpawnedAttributes. Studio notes the set's class when it adds cheats, and the view's title starts with SET MOVED if another class is there later.
 - On Revenge of the Mage (a PC game, UE 5.8): one set, 114 attributes, 49 not 0. Infinite health, armor and a gold x10 with its off cheat made this way all passed Try.
 
+**RE Engine (Capcom).** The game's C# is compiled ahead of time, and its names are in a type database (TDB) inside the game itself. Studio reads it: **Build map** reads the game's main module (about 220 MB, about 30 s on an emulator) and writes `re_field_map.txt` and `re_function_map.txt` to the game's folder. Nothing on the console or the host is needed for it, only a host that reads memory in bulk (an emulator, pchost). Version 78 of the database is read so far (Mega Man Star Force Legacy Collection).
+
+- Everything of the Unity view works the same: the class list, **with statics**, objects by pointer, arrays and lists, **has field**, **Find chain**, **Make cheat**, **Instances**, **Methods** (and the Code tab's names).
+- Statics are at fixed places in main, so a static's chain is `main+X` and a cheat from it needs no root. The game's managers are `ace.GAElement`1<Manager>::_Instance`: pick that class and double-click `_Instance`.
+- A class's objects are found by the type pointer they start with; the class of any object comes from that pointer, so a generic one (`List`1<app.Foo>`) is named exactly.
+- Code: a method is called with the object in `x1` (`x0` is the thread context), so a getter reads `ldr x0, [x1, #off]`.
+- On Star Force 3 Find chain to the money (`app.rr3.Define.ZENNY_WORK`) took 2.1 s: `GAElement`1._Instance > Ex_cItemBag > mZennyMgr > mpWork`. Its `Raw` value has a checked copy, `Secure` = `Raw` XOR 0x02312890 (`cItemZenny::isCrook`), so a money cheat writes both.
+
 **Field view of an address.** "Field view" on a Search candidate or a Memory row opens the object that holds the address, with the field at it picked. On Unity an address inside an array opens the array with that element's field picked; an element type the map does not name (a dictionary's `Entry<int, int>`) is read from the array's class in memory. On Unreal it needs the class list to be read first.
 
 ![Field view of a searched address](./images/studio_field_view.jpg)
@@ -241,7 +249,7 @@ On an emulator **Build map** makes the Unity function map too, which is where th
 
 **Who uses it** (from Methods or Code). Two lists: **Shares this code**, every Class::Method compiled to the same address, and **Calls it**, every call to it with the function and class it is in. Shared code is listed when the map was built with `il2cpp_shared_functions.txt` beside it (Breeze and the hosts write it with the function map from the release after beta129.06); an older map names one class per address. On Nocturnal 2 the file is 2.8 MB (42,954 names), and `ICollection.get_Count`'s code serves 576 names. Calls: main's code on a Switch and an emulator, all executable memory on a PC game (the DLLs and Mono's compiled code too). Double-click a sharer for its class, a call for its code.
 
-Not yet: dictionaries in the Unity view (Find chain walks through them), and other engines.
+Not yet: dictionaries in the Unity and RE Engine views (Find chain walks through them), enum names on RE Engine, and other engines.
 
 ## Results
 
