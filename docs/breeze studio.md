@@ -372,6 +372,41 @@ Studio also works on a game that runs on the PC itself (64-bit Windows), through
 - The game's folder and cheat file are under `pchost_sd` next to pchost.exe, where they would be on a Switch's SD card; pchost prints the cheat file's path when it attaches.
 - Quit pchost with **Ctrl+C** or by closing its window, never from the Task Manager while a watch or a breakpoint is on: the game would crash.
 
+## Playing with cheats on an emulator or a PC game
+
+On a Switch, Breeze and dmnt run the cheats. On an emulator or a PC game, the program Studio connects to runs them: `emuhost` for a yuzu-family emulator, `pchost` for a PC game, or the emulator itself when Breeze is built into it (the Lichii fork). Breeze's own cheat VM is in each of them, so a Switch cheat file works as it does on a Switch. Studio is only for managing the cheats; once they are on you can close it and play. Keep emuhost or pchost running, because the cheats stop when it closes.
+
+**1. Start the game and the host.** For an emulator, turn on **Enable GDB stub** in its Debug settings, start the game, then `emuhost.exe` ([Emulators](#emulators)). For a PC game, start the game, then `pchost.exe` ([PC games](#pc-games-pchost)). Each prints its SD folder and the cheat file it looks for when it attaches.
+
+**2. Put the cheat file where the host reads it.** It is the same path as on a Switch, under the host's SD folder:
+
+| Host | SD folder | Cheat file |
+|---|---|---|
+| emuhost | the emulator's own SD card (`sdmc_directory` in its `qt-config.ini`, else `user\sdmc`); `emuhost_sd` beside emuhost.exe if it cannot find it | `<sd>\atmosphere\contents\<title id>\cheats\<build id>.txt` |
+| pchost | `pchost_sd` beside pchost.exe | `pchost_sd\atmosphere\contents\<title id>\cheats\<build id>.txt` |
+
+The easiest way is from Studio: connect, open **Cheats**, **Import .txt** the file from the PC, then **Save to SD**. You can also drop the file in with the **Files** tab, or with pchost's cheat window (**Open cheat folder**). The file is chosen by the running game's **build id**, which Studio's header shows. A game update has a new build id and needs its own file, so the cheats for 1.0.1 do not load on 1.0.2. If the list is empty, check the build id against the file's name first.
+
+A PC game has no real title id or build id. pchost makes them from the exe (the title id starts with `FC`), so cheats for a PC game come from someone who made them on pchost, or from a Cheat Engine table (below). They are not the Switch version's cheats.
+
+**3. Turn cheats on.** **Every cheat starts off** on these hosts, unlike dmnt on a Switch, which turns them all on. What you turn on is written to `toggles.txt` beside the cheat file, so the next run starts the same way.
+
+- **In Studio**: the Cheats tab, double-click a cheat or press Space, as on a Switch. **Turn off all** turns everything off.
+- **pchost, without Studio**: pchost's **cheat window** opens by itself once the file has cheats in it, with a check box for each one. **Ctrl+Alt+C** shows or hides it from inside the game. **Always on top** keeps it above a game in a borderless window. A game in exclusive fullscreen hides every window, so use toggle keys there.
+- **pchost toggle keys**: a key per cheat, like a trainer has, with a high beep for on and a low one for off. Set them in the cheat window (click the cheat's **Toggle** cell and press the key, or **Auto keys** for F1, F2, ...) or in Studio's Cheats tab (**Toggle key...**). A pad works too: hold **Back** (View) and press a button.
+- **emuhost, without Studio**: edit `toggles.txt` (`[cheat name]`, then `true` on the next line). emuhost reads the cheat file and `toggles.txt` again within a second of either one changing, so this works while the game runs.
+
+**4. Cheats that wait for a button.** A cheat with a condition key (**Condition key...**) checks the game's controller. On an emulator it is the button as the emulator maps it, from a pad or the keyboard. On pchost it is an XInput pad: Xbox A is A, LB / RB are L / R, LT / RT are ZL / ZR, and Menu / View are Plus / Minus.
+
+**Things to know**
+
+- **Run each cheat in only one place.** Do not also load the same cheats through the emulator's own cheat feature or the in-game cheat VM module: both read the same file and would apply every cheat twice. emuhost warns when the module ran in the last 10 minutes.
+- **ASM cheats** (a hook with a code cave) need an emulator that throws away its old copy of the code: Lichii, Eglantine from Performance build 7, or Eden newer than v0.2.1. On older builds the hook is in memory but often does not run. Cheats that only change values work on any version.
+- **Code-patch cheats** made by Breeze or Studio (a `C046E5E0` block at the top) put the game's own instructions back when turned off, on both hosts.
+- **Code cheats for a PC game** look for the game's bytes instead of naming an address (an *AOB* cheat), because the code moves between runs and updates. Make them in the Code tab with **Make AOB hook**, or bring a Cheat Engine table's AOB injection scripts in with **Import CE table** in the Cheats tab. Switch ASM cheats (ARM64) do not run on a PC game.
+- A pointer cheat that starts at a **root** (`{Player}`, `{mod:UnityPlayer.dll}`) needs `roots.txt` beside the cheat file. Share the two together. It works on pchost only.
+- **Quit the host with Ctrl+C** or by closing its window. Killing it from the Task Manager can leave an emulated game stopped, or crash a PC game that has a watch or a breakpoint on.
+
 ## Example: freezing the round timer in Overcooked! 2
 
 A whole cheat, from the number on the screen to the code that counts it. Overcooked! 2 1.0.0 (build A9C2FE9E764D064E, Unity), running in the Lichii fork. The steps are the same on a Switch; there gen2 runs one watch at a time and the game only runs while Breeze is hidden.
