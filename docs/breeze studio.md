@@ -350,8 +350,6 @@ The disassembler and the debugger of the [PC app](pc%20connect%20app.md#the-disa
 
 **Bookmarks** (Ctrl+B on a line, or right-click > **Bookmark this line**): the line is shaded and kept for this build of the game; Ctrl+B again removes it. Right-click > **Bookmarks...** lists them: double-click one, or **Go to**, to jump there; **Remove** deletes one.
 
-**Bookmarks** (Ctrl+B on a line, or right-click > **Bookmark this line**): the line is shaded and kept for this build of the game; Ctrl+B again removes it. Right-click > **Bookmarks...** lists them: double-click one, or **Go to**, to jump there; **Remove** deletes one.
-
 The toolbar: **Go**, the back and forward arrows, **Function** up and down, **Callers**, **Decompile F6**, **Refresh ^R** and **Find**. The Code tab keeps the code it has read, so a hook or patch an ASM cheat writes later shows only after **Refresh** (or Ctrl+R) reads it again. **More** has Reload (the same), Memory used, Copy, Save, the instruction words and the font size. The Debug row shows only on a host with a debugger.
 
 **Pause** stops the whole game and **Run** lets it go (and lets go a thread held at a breakpoint); they work whichever tab paused it. On the Lichii fork and on emuhost the Debug row works too: breakpoints, Run to, Step, Over, Continue, the registers and the vector registers.
