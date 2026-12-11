@@ -227,8 +227,10 @@ On an emulator **Build map** makes the Unity function map too, which is where th
 - A few seconds later (longer on a Switch) the list has every class. **with instances** keeps the classes that have an object besides their default one. Pick a class: its objects, each with the object it belongs to, then its layout.
 - **has field** under the class filter keeps the classes that have a field of that name; the fields of structs inside a class count too. It works for Unity as well.
 - Right-click an object > **Find chain to this object**: the pointer chains from main to an object taken from a class's list, which has none of its own. Each chain listed was walked again and reaches the object. On an emulator it takes seconds; on a Switch it has not been tried.
+- On a value (an int, a float, also inside a struct) it finds the chains to the object that holds the value, then adds the value's offset. In Professor Layton, `TotalPoint` came out as `OwningGameInstance > m_GameManagerInstanceList > [+50] > m_CurrentSaveGameUserData > SaveUserData.SaveDataBasicData.BasicParam.TotalPoint`, 4 pointers from the engine route.
 - Right-click a value > **Make cheat...**: the row's chain and a value as cheat code, to copy or to add to the game's cheats, off. As the value, `= MaxPotionCount` (another field of the same object, by name or as `+8E8`) keeps it equal to that field: a count to its cap, read again on every pass; both must be the same type. A full example: [breeze_studio_cheat_walkthrough.md](./breeze_studio_cheat_walkthrough.md).
-- An object shows its properties with its parents', structs in place. A pointer says what it points at, an enum value has its name, a bool is its one bit. Double-click an array or a large struct to open it.
+- An object shows its properties with its parents', structs in place, structs inside structs too (up to 6 deep). A pointer says what it points at, an enum value has its name, a bool is its one bit. Double-click an array, or a struct of more than 120 fields, to open it.
+- **offset** is always counted from the object's start, as the Memory tab names the place: in Professor Layton and the New World of Steam, `TotalPoint` is `+238` in `SaveGameUserData`. **sub offset** says the same one struct at a time, `+80+1B0+8+0`: `SaveUserData` at +80, then `SaveDataBasicData` at +1B0 in it, `BasicParam` at +8, `TotalPoint` at +0. The column shows when a row is inside a struct. A struct opened on its own keeps both, and its title names the object it is in.
 - A row reached from the engine route has a pointer chain from main, for **Copy chain** and the bookmarks. An object picked from a class's list has only its address.
 
 **GAS attributes (Unreal).** Many Unreal games keep the player's stats in the Gameplay Ability System: health, armor, ammo, XP, cooldowns, gold multipliers. **(attributes, GAS)** at the top of the class list shows them all, as Breeze's Main > Unreal > Attributes does.
@@ -249,7 +251,7 @@ On an emulator **Build map** makes the Unity function map too, which is where th
 - Code: a method is called with the object in `x1` (`x0` is the thread context), so a getter reads `ldr x0, [x1, #off]`.
 - On Star Force 3 Find chain to the money (`app.rr3.Define.ZENNY_WORK`) took 2.1 s: `GAElement`1._Instance > Ex_cItemBag > mZennyMgr > mpWork`. Its `Raw` value has a checked copy, `Secure` = `Raw` XOR 0x02312890 (`cItemZenny::isCrook`), so a money cheat writes both.
 
-**Field view of an address.** "Field view" on a Search candidate or a Memory row opens the object that holds the address, with the field at it picked. On Unity an address inside an array opens the array with that element's field picked; an element type the map does not name (a dictionary's `Entry<int, int>`) is read from the array's class in memory. On Unreal it needs the class list to be read first.
+**Field view of an address.** "Field view" on a Search candidate or a Memory row opens the object that holds the address, with the field at it picked. On Unity an address inside an array opens the array with that element's field picked; an element type the map does not name (a dictionary's `Entry<int, int>`) is read from the array's class in memory. On Unreal it needs the class list: sent before the list is read (right after Studio starts), it waits for it, and the status line counts the seconds.
 
 ![Field view of a searched address](./images/studio_field_view.jpg)
 
@@ -484,6 +486,7 @@ Checked in this run: both instructions read back as the no-op with the cheat on 
 - **Objects is empty**: its status line says what is missing; **Build map** makes it.
 - **"wrong code"** with the right code: another server answered. An emulator's own PC connect and a Breeze running inside that emulator are two servers with two ports and two codes; type the address as the one you want shows it, `ip:port`.
 - **The Code tab's list is empty for a while**: it is reading the game's function list, once per game.
+- **Export a list to a text file**: right-click in Objects, Results, Memory, Search's candidates, Pointers, Instances, a Bookmarks group or a Watch page > **Export ... to a text file**. It writes the title and the rows shown, columns lined up, to a `.txt` file you pick (`studio/views/exports` by default).
 - Closing Studio leaves the game and Breeze as they are. A watch you started keeps running until you stop it.
 
 ## Numbers from one run
