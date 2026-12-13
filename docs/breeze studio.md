@@ -38,6 +38,8 @@ When Connect fails, the header says why and the Start tab says what to check:
 - **no answer from ...**: the IP is wrong (it can change after the router or the Switch restarts), the Switch is asleep or Breeze is closed, or the PC and the Switch are on different networks (a guest network, a VPN or a firewall).
 - **wrong code**: the code is wrong; the message says where the right one is shown.
 
+**A Studio is open already:** starting a second one says so first and lists the open windows with the host and game each is on. **Switch to it** brings the picked one to the front (double-click does the same); **Close it and open here** closes it as its X would (it may ask about its breaks and watches; answer there) and then opens the new one; **Open another** keeps both, for a Switch and a PC game at once; **Cancel** does nothing. To use the open Studio on another game, type the address in its header and press Connect. `python breeze_studio.py --new` opens another without asking (Windows only; elsewhere it never asks).
+
 ## The header
 
 - **Address**, **Code**, **Connect**: which Switch. An address may be `ip:port` when the other side is not on port 6801.
