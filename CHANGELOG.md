@@ -1,5 +1,10 @@
 # Changelog
 
+## [Beta 129.08] - 2026-12-16
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.07; Breeze.nro changed. Use it with [Breeze Studio 0.24](https://github.com/tomvita/Breeze-Studio/releases/tag/0.24) (`pc_app.zip`, `pchost_0.9m.zip`, `emuhost_0.7k.zip`).
+- **Unreal profile scan:** it could take the wrong place for an object's name, so every object, the World included, read "None" (The Invincible in Lichii). A name index 0 now counts as "None" whatever number follows it, so that place no longer wins. A game scanned before keeps the old value in `ue_profile.ini` until it is scanned again (Main > Unreal, press twice to force it).
+
 ## [Beta 129.07] - 2026-12-16
 
 - Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.06; Breeze.nro changed. Use it with [Breeze Studio 0.23](https://github.com/tomvita/Breeze-Studio/releases/tag/0.23) (`pc_app.zip`, `pchost_0.9l.zip`, `emuhost_0.7j.zip`).
