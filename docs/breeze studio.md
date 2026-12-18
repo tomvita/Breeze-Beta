@@ -374,6 +374,8 @@ The toolbar: **Go**, the back and forward arrows, **Function** up and down, **Ca
 
 The PC app's two-panel file manager: the SD card on one side, the PC on the other. With a host on this PC (Lichii, emuhost, pchost) the left side's path box shows the full path on the PC (the SD card's folder is found next to the host's program; a sdmc:/ path typed there still works), and both sides have it: a right-click gives Windows' own menu, as Explorer has it: open, open with, the programs that add to it (an editor, 7-Zip...), copy, cut, delete, properties; Shift+right-click for the extended one, and a click on no file for the folder shown. Rename uses the tab's own (F2). It is the classic menu (Windows 11's "Show more options"); Send to may stay empty.
 
+**Take screenshot** (F12) saves the game's screen as a 720p JPEG (1280x720 for a 16:9 game), named after the game and the time, in the folder the right side shows. From a Switch it is the game alone, even with Breeze in front (PC connect's `capture 6`); from a host on this PC (pchost, Lichii, emuhost) it is the game's window, taken even when another window covers it (not when it is minimized).
+
 ![The Files tab](./images/studio_11_files.jpg)
 
 ## Emulators
