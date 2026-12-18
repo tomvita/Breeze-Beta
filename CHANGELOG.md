@@ -1,5 +1,18 @@
 # Changelog
 
+## [Beta 129.08] - 2026-12-16
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.07; Breeze.nro changed. Use it with [Breeze Studio 0.24](https://github.com/tomvita/Breeze-Studio/releases/tag/0.24) (`pc_app.zip`, `pchost_0.9m.zip`, `emuhost_0.7k.zip`).
+- **Unreal profile scan:** it could take the wrong place for an object's name, so every object, the World included, read "None" (The Invincible in Lichii). A name index 0 now counts as "None" whatever number follows it, so that place no longer wins. A game scanned before keeps the old value in `ue_profile.ini` until it is scanned again (Main > Unreal, press twice to force it).
+
+## [Beta 129.07] - 2026-12-16
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.06; Breeze.nro changed. Use it with [Breeze Studio 0.23](https://github.com/tomvita/Breeze-Studio/releases/tag/0.23) (`pc_app.zip`, `pchost_0.9l.zip`, `emuhost_0.7j.zip`).
+- **Cheats that put the game's value back:** a pointer cheat can carry an off value, in a block that never runs after its code (`C046E5E0` ... `20000000`). Turned off on the Cheats screen, Breeze reads the cheat's chain again and writes the value once ("Off: value put back"). Breeze Studio 0.23's Make cheat fills it in (**Off value**); other cheat tools skip the block. See the [Breeze Studio guide](docs/breeze%20studio.md#objects).
+- **PC connect `cheats off` and `cheats state <id>:off`** now put a code patch's instructions back, and write the off value, as the Cheats screen does; before, a code-patch cheat turned off this way stayed in the game.
+- **object_names.txt** can name a class outright (`class M+8E54E60 Monster`), for a game with no names in memory.
+- **Engine scan** tells a Unity Mono game from an IL2CPP one by which has more hits (each game is scanned again once), and the **IL2CPP map** also writes `il2cpp_shared_functions.txt` (the names of code several methods share).
+
 ## emuhost 0.6 - 2026-11-25
 
 - emuhost is released with Breeze Studio from now on: `emuhost_0.6.zip` on [Breeze Studio 0.09](https://github.com/tomvita/Breeze-Studio/releases/tag/0.09), always on the [latest Breeze Studio release](https://github.com/tomvita/Breeze-Studio/releases/latest). 0.5 stays in Beta 129.04. 0.6 has the new shared core: pointer scans keep every route, and `chains` reads many pointer chains in one request.
