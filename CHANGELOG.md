@@ -1,5 +1,11 @@
 # Changelog
 
+## [Beta 129.09] - 2026-12-19
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.08; Breeze.nro changed. Use it with [Breeze Studio 0.25](https://github.com/tomvita/Breeze-Studio/releases/tag/0.25) (`pc_app.zip`, `pchost_0.9m.zip`, `emuhost_0.7k.zip`).
+- **Cheat update:** an off cheat that clears a slot in another cheat's cave now moves with that cave (it could land 8 bytes past the slot, Castlevania: Belmont's Curse 1.1.4).
+- **Cheat update:** with cheats for several old builds in the folder, the move takes the highest game version, not the last row of `codedump.txt` (Castlevania: Belmont's Curse 1.1.5 got 1.1.0's cheats instead of 1.1.4's).
+
 ## [Beta 129.08] - 2026-12-16
 
 - Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.07; Breeze.nro changed. Use it with [Breeze Studio 0.24](https://github.com/tomvita/Breeze-Studio/releases/tag/0.24) (`pc_app.zip`, `pchost_0.9m.zip`, `emuhost_0.7k.zip`).
