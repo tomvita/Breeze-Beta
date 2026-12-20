@@ -1,5 +1,10 @@
 # Changelog
 
+## [Beta 129.10] - 2026-12-20
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.09; Breeze.nro changed. Use it with [Breeze Studio 0.26](https://github.com/tomvita/Breeze-Studio/releases/tag/0.26) (`pc_app.zip`, `pchost_0.9m.zip`, `emuhost_0.7k.zip`).
+- **PC connect with Breeze Studio on a Switch:** a reply of many lines went out one line per send, and with Studio's connections each send waited about 80 ms for one of the 3 socket sessions: `maps` (1491 lines) took 49-123 s instead of 0.3 s, and Studio's Edit source about 3.5 minutes. Long replies (`maps`, `cheats`, `holds`, `refs`, `xref`, `chain`, `search`) now go out in one piece, and Breeze asks for 8 sessions (`stats` shows `bsd_sessions`). With Studio open: `maps` 0.1 s, `peek` 0.00-0.02 s (was up to 0.24 s), Edit source 3 s.
+
 ## [Beta 129.09] - 2026-12-19
 
 - Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.08; Breeze.nro changed. Use it with [Breeze Studio 0.25](https://github.com/tomvita/Breeze-Studio/releases/tag/0.25) (`pc_app.zip`, `pchost_0.9m.zip`, `emuhost_0.7k.zip`).
