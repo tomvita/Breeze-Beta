@@ -211,7 +211,7 @@ Tried on the Lichii fork (Disney Dreamlight Valley: a frame counter watched to t
 
 ## Objects
 
-For a Unity, an Unreal or an RE Engine game: the game's classes and objects, by name, with live values.
+For a Unity, an Unreal, an RE Engine or a GameMaker game: the game's classes and objects, by name, with live values.
 
 The tab reads one file from the game's folder: the field map for a Unity game, the profile for an Unreal one. When it is not there the status line says so: press **Build map** and Breeze makes it, then the tab loads it. For a Unity game on a Switch that takes a few minutes, with the progress in the status line, and Breeze stops the game for the job; the Unreal profile takes seconds. The same button builds a file again, after asking.
 
@@ -260,6 +260,14 @@ On an emulator **Build map** makes the Unity function map too, which is where th
 - Code: a method is called with the object in `x1` (`x0` is the thread context), so a getter reads `ldr x0, [x1, #off]`.
 - On Star Force 3 Find chain to the money (`app.rr3.Define.ZENNY_WORK`) took 2.1 s: `GAElement`1._Instance > Ex_cItemBag > mZennyMgr > mpWork`. Its `Raw` value has a checked copy, `Secure` = `Raw` XOR 0x02312890 (`cItemZenny::isCrook`), so a money cheat writes both.
 
+**GameMaker (YYC).** A GameMaker object has no fixed fields: each one keeps its variables by name in a table of its own, and the names are in the game's main module. No map to build: the tab reads them when it opens (The Slormancer: 7,157 names, the global object and 517 instances of 36 objects in under 2 s, on Lichii).
+
+- The list starts with **(global)**, the global object's variables (`global.x` in GML), then every game object that has instances now (`obj_hero_mage`). Pick one: its only instance's variables, or a list of its instances to open.
+- Each variable shows its value and kind: `real`, `bool`, `int32`, `string`, `ref` (a handle), `array`, `struct`. Functions and variables never set are hidden. Double-click a number to change it, double-click a struct to open it. **has field** keeps the objects that have a variable of that name.
+- **Object at** takes any address: a GameMaker object opens; a value (a Search candidate's address) opens the object that holds it, the variable picked. **Field view** from Search or Memory does the same. The Slormancer's mana, found by a search for 406, opened as `obj_hero_mage.the_mana`.
+- A global's chain goes from main through its slot in the table, `[[[[main+3074858]+8]+10]+6B00]`, so **Make cheat** works on it at once. An instance has no chain of its own: right-click a variable > **Find chain to this object** runs the pointer scan to its instance (under a second on Lichii) and lists the chains on a Results page, each a live row of the variable for **Make cheat**. Which chain lasts after the game restarts only a second run tells (Memory > Find pointer chains to here keeps the ones that still land).
+- A variable keeps its slot in the table while the object lives; Breeze saw them stay put within a session.
+
 **Field view of an address.** "Field view" on a Search candidate or a Memory row opens the object that holds the address, with the field at it picked. On Unity an address inside an array opens the array with that element's field picked; an element type the map does not name (a dictionary's `Entry<int, int>`) is read from the array's class in memory. On Unreal it needs the class list: sent before the list is read (right after Studio starts), it waits for it, and the status line counts the seconds.
 
 ![Field view of a searched address](./images/studio_field_view.jpg)
@@ -286,7 +294,7 @@ On an emulator **Build map** makes the Unity function map too, which is where th
 
 **Who uses it** (from Methods or Code). Two lists: **Shares this code**, every Class::Method compiled to the same address, and **Calls it**, every call to it with the function and class it is in. Shared code is listed when the map was built with `il2cpp_shared_functions.txt` beside it (Breeze and the hosts write it with the function map from the release after beta129.06); an older map names one class per address. On Nocturnal 2 the file is 2.8 MB (42,954 names), and `ICollection.get_Count`'s code serves 576 names. Calls: main's code on a Switch and an emulator, all executable memory on a PC game (the DLLs and Mono's compiled code too). Double-click a sharer for its class, a call for its code.
 
-Not yet: dictionaries in the Unity and RE Engine views (Find chain walks through them), enum names on RE Engine, and other engines.
+Not yet: dictionaries in the Unity and RE Engine views (Find chain walks through them), enum names on RE Engine, GameMaker arrays (shown as an address), and other engines.
 
 ## Results
 
