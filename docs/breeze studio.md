@@ -263,8 +263,8 @@ On an emulator **Build map** makes the Unity function map too, which is where th
 **GameMaker (YYC).** A GameMaker object has no fixed fields: each one keeps its variables by name in a table of its own, and the names are in the game's main module. No map to build: the tab reads them when it opens (The Slormancer: 7,157 names, the global object and 517 instances of 36 objects in under 2 s, on Lichii).
 
 - The list starts with **(global)**, the global object's variables (`global.x` in GML), then every game object that has instances now (`obj_hero_mage`). Pick one: its only instance's variables, or a list of its instances to open.
-- Each variable shows its value and kind: `real`, `bool`, `int32`, `string`, `ref` (a handle), `array`, `struct`. Functions and variables never set are hidden. Double-click a number to change it, double-click a struct to open it. **has field** keeps the objects that have a variable of that name.
-- **Object at** takes any address: a GameMaker object opens; a value (a Search candidate's address) opens the object that holds it, the variable picked. **Field view** from Search or Memory does the same. The Slormancer's mana, found by a search for 406, opened as `obj_hero_mage.the_mana`.
+- Each variable shows its value and kind: `real`, `bool`, `int32`, `string`, `ref` (a handle), `array`, `struct`. Functions and variables never set are hidden. Double-click a number to change it, double-click a struct or an array to open it (an array's elements are `[0]`, `[1]`..., each with its chain). **has field** keeps the objects that have a variable of that name.
+- **Object at** takes any address: a GameMaker object opens; a value (a Search candidate's address) opens the object that holds it, the variable picked. **Field view** from Search or Memory does the same. The Slormancer's mana, found by a search for 406, opened as `obj_hero_mage.the_mana`. A value inside an array opens the array with its element picked: a search for the essence, 2150, gave `global.essence[2]`, with its chain from main (2.5 s).
 - A global's chain goes from main through its slot in the table, `[[[[main+3074858]+8]+10]+6B00]`, so **Make cheat** works on it at once. An instance has no chain of its own: right-click a variable > **Find chain to this object** runs the pointer scan to its instance (under a second on Lichii) and lists the chains on a Results page, each a live row of the variable for **Make cheat**. Which chain lasts after the game restarts only a second run tells (Memory > Find pointer chains to here keeps the ones that still land).
 - A variable keeps its slot in the table while the object lives; Breeze saw them stay put within a session.
 
@@ -294,7 +294,7 @@ On an emulator **Build map** makes the Unity function map too, which is where th
 
 **Who uses it** (from Methods or Code). Two lists: **Shares this code**, every Class::Method compiled to the same address, and **Calls it**, every call to it with the function and class it is in. Shared code is listed when the map was built with `il2cpp_shared_functions.txt` beside it (Breeze and the hosts write it with the function map from the release after beta129.06); an older map names one class per address. On Nocturnal 2 the file is 2.8 MB (42,954 names), and `ICollection.get_Count`'s code serves 576 names. Calls: main's code on a Switch and an emulator, all executable memory on a PC game (the DLLs and Mono's compiled code too). Double-click a sharer for its class, a call for its code.
 
-Not yet: dictionaries in the Unity and RE Engine views (Find chain walks through them), enum names on RE Engine, GameMaker arrays (shown as an address), and other engines.
+Not yet: dictionaries in the Unity and RE Engine views (Find chain walks through them), enum names on RE Engine, and other engines.
 
 ## Results
 
