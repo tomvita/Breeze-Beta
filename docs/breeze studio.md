@@ -79,7 +79,7 @@ Breeze's memory search, with any number of searches side by side. Each search is
 - **Queue** several targets and **Start queued**: one pass over memory finds them all.
 - Each target's row has its own next step (`++`, `--`, `DIFF`, `SAME`, a value...). **Step** steps one; **Step all** steps every row that has a mode set, in one pass.
 - The candidates of the selected target are below, with live values: **Set**, **Inc**, **Revert**, **Hold** / **Unhold**, **Bookmark**, and **Export** to a CSV file.
-- The **label** column names the field a candidate sits on: `TextTween+20 target` is field `target` at +0x20 of a `TextTween`. It is the field Objects' **Field view** would pick (Unity: the IL2CPP map, or the class in memory; Unreal: the profile), or a label you gave the field (`sPlayer+20 coins`, see [Names for a game Studio does not know](#names-for-a-game-studio-does-not-know)), which wins. An array element reads `Entry<int, int>[]+2C [0].value` (element 0 of a dictionary's entries, its value). Empty: no known object holds the address. Labels come in a moment after the rows, on a connection of their own.
+- The **label** column names the field a candidate sits on: `TextTween+20 target` is field `target` at +0x20 of a `TextTween`. It is the field Objects' **Field view** would pick (Unity: the IL2CPP map, or the class in memory; Unreal: the profile), or a label you gave the field (`sPlayer+20 coins`, see [Names for a game Studio does not know](#names-for-a-game-studio-does-not-know)), which wins. An array element reads `Entry<int, int>[]+2C [0].value` (element 0 of a dictionary's entries, its value). On a GameMaker game it is the variable: `global.gold`, `obj_hero_mage.the_mana`, `global.essence[2]` (each page of labels builds the host's pointer index once, under a second on Lichii, and drops it after). Empty: no known object holds the address. Labels come in a moment after the rows, on a connection of their own.
 
 - **Right-click a candidate** to take it further: **Watch this address** starts "Who touches an address" on it in the Watch tab, **Add to bookmarks**, **Open in Memory**, **Field view** (the object that holds it, in the Objects tab), Hold, Unhold and Copy address.
 
@@ -205,7 +205,7 @@ One address, followed from its value to the code that changes it: the steps of m
 - **Right, the instruction:** pick a row on the left to see that instruction with the code around it, then **Open in Code**, **Patch this instruction...** or **Hook here...**.
 - **Bottom:** the cheats that write the address or the picked instruction, with the line that does it.
 
-**Right-click any address.** Memory, Objects, Search, Bookmarks and a cheat's *What it does* line share one menu for the address picked: **Work on this address**, **Open in Memory**, **Open in tandem**, **Open in Code**, **Field view (the object here)**, **Watch who reads or writes it**, **Find pointer chains to here**, **Copy address**.
+**Right-click any address.** Memory, Objects, Search, Bookmarks and a cheat's *What it does* line share one menu for the address picked: **Work on this address**, **Open in Memory**, **Open in tandem**, **Open in Code**, **Field view (the object here)**, **Watch who reads or writes it**, **Find pointer chains to here**, **Copy address**. **Open in Memory**, **Open in tandem**, **Open in Code** and **Field view** go to the other tab only when it can show the place: an address that cannot be read, one outside the game's code, or one no known object holds leaves you where you were, with a beep, the reason in this tab's status line and a red line over the tabs for 10 seconds (click it to hide it). On a Switch, where only one tab at a time keeps a connection, the other tab comes to the front first and says it there.
 
 Tried on the Lichii fork (Disney Dreamlight Valley: a frame counter watched to the instruction that adds 1 to it); not yet on a Switch or emuhost.
 
@@ -317,7 +317,7 @@ Every instruction that reads or writes an address, with the function it is in, w
 
 ![Who touches an address](./images/studio_06_watch_address.jpg)
 
-Give the address, the size (1, 2, 4 or 8 bytes), `w`, `r` or `rw`, and how many return addresses to record (**stack**), then **Watch**. The list follows by itself.
+Give the address, the size (1, 2, 4 or 8 bytes), `w`, `r` or `rw`, and how many return addresses to record (**stack**), then **Watch**. The list follows by itself. On an emulator or a PC game **Watch** adds a watch beside the ones already on, and all of them keep their rows until **Clear**: the list shows **the newest watch** by default, and the **address** column says which address each access hit. **show** picks **all watches** (the older watches' rows in grey) or only one of them; the line at the right names the newest and the older watches and how many rows are shown. **Stop** takes every watch off and keeps the rows, **Clear** removes both.
 
 ### What code ran
 
