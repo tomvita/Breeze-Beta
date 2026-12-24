@@ -1,5 +1,14 @@
 # Changelog
 
+## [Beta 129.11] - 2026-12-24
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.10; Breeze.nro changed. Use it with [Breeze Studio 0.29](https://github.com/tomvita/Breeze-Studio/releases/tag/0.29) (`pc_app.zip`, `pchost_0.9n.zip`, `emuhost_0.7l.zip`).
+- **Cheats:** one that the cheat VM can't run is not turned on, and Breeze names it with the reason; it used to stop every cheat after it.
+- **Cheat update:** no "moved" for a word that was dumped under a cheat unless the instructions around it are the same.
+- **Unity:** the function and field maps carry their game version; one of another version is refused, and the Unity menu says to build it again.
+- **Search:** when a search has finished, B reads Done and ends it (it only paused, so Continue search opened the old one again). An empty `==*A` or `==**A` search suggests `u16`, then `u8`.
+- **PC connect:** `fs ls` sends the files' times.
+
 ## [Beta 129.10] - 2026-12-20
 
 - Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.09; Breeze.nro changed. Use it with [Breeze Studio 0.26](https://github.com/tomvita/Breeze-Studio/releases/tag/0.26) (`pc_app.zip`, `pchost_0.9m.zip`, `emuhost_0.7k.zip`).
