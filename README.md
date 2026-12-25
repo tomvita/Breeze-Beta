@@ -1,6 +1,8 @@
 # Breeze
 A Nintendo Switch game cheating tool designed to work seamlessly with Atmosphere's cheatVM.
 
+**New here? Start with the [Breeze Guide](https://tomvita.github.io/Breeze-Guide/)**: from installing Breeze to making your own cheats, step by step, on a Switch, an emulator or a PC game. Questions and problems: [report them there](https://tomvita.github.io/Breeze-Guide/report.html).
+
 This project started as a rewrite of the features implemented in EdiZon SE. Over time, the code for EdiZon SE became increasingly difficult to maintain, and its UI posed challenges for many users. Over time, numerous features were added, along with significant optimizations, making Breeze much faster and far more powerful than EdiZon SE.
 
 ## Objectives
@@ -38,6 +40,7 @@ This project started as a rewrite of the features implemented in EdiZon SE. Over
 
 For detailed information, please refer to our comprehensive documentation:
 
+-   **[Breeze Guide](https://tomvita.github.io/Breeze-Guide/)**: The step-by-step tutorial, for beginners too. The pages below have the details.
 -   **[Quick Start Guide](quick_start.md)**: For new users who want to get started with basic cheat usage right away.
 -   **[User Manual (Breeze.md)](Breeze.md)**: The main guide for installation, usage, and all features.
 -   **[Unity Guide](docs/UnityGuide.md)**: Unity-specific workflow: the Unity menu, IL2CPP maps, Find chain, Field View, and class-link based cheat building.
