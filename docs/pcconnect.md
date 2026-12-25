@@ -652,7 +652,7 @@ videos on the SD card.
 | Command | Does |
 |---|---|
 | `fs roots` | the places worth showing for the running game, with its `title_id` and `title_name` (the name Breeze uses for the game's folder): Breeze's directory for it under its title id and under its name (a `*` marks the one Breeze is set to use; the other is listed when it exists), Atmosphere's directory for it, its own files, its save on the SD card, its save snapshots, today's album folder when there is one, the album, Breeze's folder, the SD card |
-| `fs ls <path>` | a folder: `entries` is a list of `[name, 1 for a folder, size]`, folders first |
+| `fs ls <path>` | a folder: `entries` is a list of `[name, 1 for a folder, size]`, folders first; `times` is when each was last written (Unix time, in the same order, 0 = not known, as for a Switch's folders) |
 | `fs mkdir <path>` / `fs rm <path>` | make a folder; delete a file, or a folder with everything in it (top-level folders of the SD card are refused) |
 | `fs mv <from><TAB><to>` | rename or move |
 | `fsget <offset> <length> <path>` | up to 4 MB of a file: a header line with `bytes=` and the whole file's `size=`, then the bytes |

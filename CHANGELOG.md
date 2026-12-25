@@ -1,5 +1,11 @@
 # Changelog
 
+## [Beta 129.12] - 2026-12-25
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.11; Breeze.nro changed. Use it with [Breeze Studio 0.30](https://github.com/tomvita/Breeze-Studio/releases/tag/0.30) (`pc_app.zip`, `pchost_0.9o.zip`, `emuhost_0.7m.zip`).
+- **Search:** a new step for a bar without a number. **Roughly** keeps values that are now A to B percent of their last value (40 and 60: about half), **RoughlyB** of the value in the file marked as B. Both are on **LESS cycle**, after `<A`. Not run on a Switch yet.
+- **PC connect:** `search next` takes the same as `%` and `b%`.
+
 ## [Beta 129.11] - 2026-12-24
 
 - Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.10; Breeze.nro changed. Use it with [Breeze Studio 0.29](https://github.com/tomvita/Breeze-Studio/releases/tag/0.29) (`pc_app.zip`, `pchost_0.9n.zip`, `emuhost_0.7l.zip`).

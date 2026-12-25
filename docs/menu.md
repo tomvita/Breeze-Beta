@@ -369,6 +369,8 @@ Configure advanced memory searches with more data types and conditions.
 | B++ | (none) | Search for values that have increased compared to the previously stored values in the file marked as B. |
 | B-- | (none) | Search for values that have decreased compared to the previously stored values in the file marked as B. |
 | NotAB | (none) | Search for values that are different from both this file and file marked as B. |
+| Roughly | LESS cycle, after `<A` | Search for values that are now A to B percent of their last value (40 and 60: about half). |
+| RoughlyB | LESS cycle, after Roughly | The same, of the value in the file marked as B. |
 | [A.B.C] | (none) | Search for A with both B and C located within the configured distance of A. B and C can each be on either side of A (not required to be in sequence), and must be at distinct positions. Uses the same distance setting as [A,,B]. |
 | A bflip B | (none) | Search for bit-flipping identical to bit-flipping between A and B. |
 | Back | B | Go back to the previous menu. |
