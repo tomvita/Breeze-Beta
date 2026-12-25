@@ -37,21 +37,21 @@ Once you have a unique hook, you can write the code to modify the game's behavio
 
 1.  **Analyze the Hook**: From the [**Gen2 Menu**](menu.md#gen2-menu), go to the [**ASM Explorer Menu**](menu.md#asm-explorer-menu) to examine the unique instruction you found. It is crucial to understand what the code does before you attempt to modify it.
 
-2.  **Create the Cheat**: Once you have decided on the exact instruction to hook, press the `Add ASM` button directly from the [**ASM Explorer Menu**](menu.md#asm-explorer-menu). This creates a new cheat pre-configured with the necessary hook information.
+2.  **Create the Cheat**: Once you have decided on the exact instruction to hook, press the `Add to Cheat` button in the [**ASM Explorer Menu**](menu.md#asm-explorer-menu). This creates a new cheat pre-configured with the necessary hook information.
 
-3.  **Write Your Code in the Asm Composer**:
-    *   Navigate to your new cheat in the [**Advance Cheat Menu**](menu.md#advance-cheat-menu) and open it in the [**Asm Composer Menu**](menu.md#asm-composer-menu) by `Edit Cheat` then `Asm Composer`.
+3.  **Write Your Code in the Cheat Composer**:
+    *   Navigate to your new cheat in the [**Advance Cheat Menu**](menu.md#advance-cheat-menu) and open it with `Edit Cheat`, then [`Cheat composer`](menu.md#asm-composer-menu).
     *   Use the `Original` button to insert the original game code. This is essential for reference.
-    *   The Asm Composer has many tools to help, including the powerful `data_value` button, which acts as a multi-purpose templating tool.
+    *   The Cheat composer has many tools to help, including the powerful template button (`ZL + Left`). Its label changes with the line: `Easy Template` or `Insert Original` in an empty script, otherwise `Cycle data type`, `Stack Template` or `Return Template`.
 
-4.  **Using the `data_value` Template**:
-    *   If you use `data_value` on a blank line in an empty file, it will generate a full, basic script for you, providing an excellent starting point.
-    *   If you want to load a value from a nearby memory address (e.g., a "max health" value) and write it to your target, you can first use the `Original` button, then press `data_value` to generate a template for that specific action.
-    *   Pressing `data_value` repeatedly will add stack-push/restore code to preserve registers if they are needed.
+4.  **Using the Template Button**:
+    *   If you press it on a blank line in an empty file, it will generate a full, basic script for you, providing an excellent starting point.
+    *   If you want to load a value from a nearby memory address (e.g., a "max health" value) and write it to your target, you can first use the `Original` button, then press the template button to generate a template for that specific action.
+    *   Pressing the template button repeatedly will add stack-push/restore code to preserve registers if they are needed.
 
-#### Example: Handling Hazards with `data_value`
+#### Example: Handling Hazards with the Template Button
 
-A frequent challenge is dealing with instructions that modify the registers they use (a "hazard"). The `data_value` template intelligently handles these situations.
+A frequent challenge is dealing with instructions that modify the registers they use (a "hazard"). The template intelligently handles these situations.
 
 *   **Hazardous Hook**: `ldr w0, [x0, #0x38]`
     This instruction corrupts the `x0` register. The template generates safe code using a temporary register (`s0`) to prevent a crash:
@@ -74,9 +74,9 @@ A frequent challenge is dealing with instructions that modify the registers they
     a:.word 100
     ```
 
-5.  **Save and Assemble**: Use the `Save & Back` button from the Asm Composer. Back in the [**Edit Cheat Menu**](menu.md#edit-cheat-menu), use the `Add ASM` button to generate the final cheat code, then `Save` to return to the cheat list.
+5.  **Save and Assemble**: Use the `Save & Back` button from the Cheat composer. Back in the [**Edit Cheat Menu**](menu.md#edit-cheat-menu), use the `Add ASM` button to generate the final cheat code, then `Save` to return to the cheat list.
 
-6.  **Using the "Easy Template"**: For any simple `ld` (load) or `st` (store) instruction, you can use the "Easy Template" in the **Asm Composer Menu** to automatically generate a complete hack. This is a quick way to create cheats without manually writing the assembly.
+6.  **Using the "Easy Template"**: For any simple `ld` (load) or `st` (store) instruction, you can use the "Easy Template" in the **Cheat composer** to automatically generate a complete hack. This is a quick way to create cheats without manually writing the assembly.
 
 ### Step 3: Testing
 
@@ -86,28 +86,28 @@ With the cheat active, go back to the game and test if your changes have the des
 
 When you cannot find a simple unique hook, you must use conditional logic. The [**Gen2 Extra Menu**](menu.md#gen2-extra-menu) offers powerful tools to automate this process.
 
-### Theory: How `make match` Works
+### Theory: How `ASM match` Works
 
-Instead of relying on a single, unique instruction, this advanced technique creates a cheat that only activates when a specific **call chain** occurs. The `make match 1` and `make match all` buttons automate this by analyzing the execution flow that leads to your target instruction.
+Instead of relying on a single, unique instruction, this advanced technique creates a cheat that only activates when a specific **call chain** occurs. The `ASM match selected return` and `ASM match all returns` buttons automate this by analyzing the execution flow that leads to your target instruction.
 
 Every time a function is called, the processor needs to know where to return. This "return address" is the key. On AArch64, the return address is stored in the `X30` register or on the stack. By capturing the `X30` register and a few values from the top of the stack, Breeze can build a unique "fingerprint" for a specific code path.
 
-For example, a generic `update_value` function might be called by hundreds of different parts of the game. However, the call chain for `Player -> update_stats -> update_value` is different from `Enemy -> update_stats -> update_value`. The `make match` tools generate a script that checks this fingerprint, ensuring your cheat code only runs when the player's value is being updated.
+For example, a generic `update_value` function might be called by hundreds of different parts of the game. However, the call chain for `Player -> update_stats -> update_value` is different from `Enemy -> update_stats -> update_value`. The `ASM match` tools generate a script that checks this fingerprint, ensuring your cheat code only runs when the player's value is being updated.
 
 > For a deeper technical explanation of how return addresses and the call stack work, please see the [**X30 Match documentation**](x30%20match.md).
 
-Before generating a full script, you can quickly test a potential hook using the [`X30_match`](menu.md#gen2-menu) button in the Gen2 Menu. This provides a less robust but fast way to check if a particular `x30` value is unique enough for your needs. If it works, it's a good indicator that a more complex script generated by `make match 1` will also be successful.
+Before generating a full script, you can quickly test a potential hook using the [`X30_match`](menu.md#gen2-menu) button in the Gen2 Menu. This provides a less robust but fast way to check if a particular `x30` value is unique enough for your needs. If it works, it's a good indicator that a more complex script generated by `ASM match selected return` will also be successful.
 
-The `make match 1` and `make match all` buttons will then generate a complete script that checks these conditions before running your code.
+The `ASM match selected return` and `ASM match all returns` buttons will then generate a complete script that checks these conditions before running your code.
 
 ### Step-by-step Flow
 
 1.  **Watch Memory**: Start a watch on a memory address from the **Memory Explorer**.
-2.  **Configure and Capture Data**: In the **Gen2 Menu**, set the `Next stack_check` value. A value of `0` captures only the `x30` register, while `1` to `5` also captures that many values from the top of the stack. Execute the watch, perform the target action in-game, and detach.
-3.  **Analyze and Generate**: In the **Gen2 Extra Menu**, analyze the captured data to find a reliable pattern. Once you select a promising data line, press `make match 1` or `make match all` to automatically generate the complete ASM cheat script.
-    *   It is best to start with **`make match all`**. If it successfully isolates the target, you can then check if the less restrictive **`make match 1`** is sufficient (Use `Next stack_check` value to choose which value **`make match 1`** should use for matching).
-    *   If `make match all` cannot isolate the target, then `make match 1` will also fail.
-    *   Note that `make match all` can sometimes fail to get a hit if one of the captured values is not consistent between game runs.
+2.  **Configure and Capture Data**: In the **Gen2 Menu**, set the `Return slot/count` value. A value of `0` captures only the `x30` register, while `1` to `5` also captures that many values from the top of the stack. Execute the watch, perform the target action in-game, and detach.
+3.  **Analyze and Generate**: In the **Gen2 Extra Menu**, analyze the captured data to find a reliable pattern. Once you select a promising data line, press `ASM match selected return` or `ASM match all returns` to automatically generate the complete ASM cheat script.
+    *   It is best to start with **`ASM match all returns`**. If it successfully isolates the target, you can then check if the less restrictive **`ASM match selected return`** is sufficient (use `Cursor Left` and `Cursor Right` to choose which value **`ASM match selected return`** should use for matching).
+    *   If `ASM match all returns` cannot isolate the target, then `ASM match selected return` will also fail.
+    *   Note that `ASM match all returns` can sometimes fail to get a hit if one of the captured values is not consistent between game runs.
 4.  **Test The Cheat**: Test the newly generated conditional cheat in-game. This automated process can create highly precise cheats that would be very tedious to write manually.
 
 ## Part 2: Creating Pointer Cheats

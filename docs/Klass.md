@@ -108,7 +108,7 @@ Once the Field View is successfully resolved, Breeze displays a structured table
 * **Value**: The current value stored at that address, updated in real time if the base address is pinned.
 
 ### Advanced Features in the Field View:
-- **Methods** (`L + ZR`): lists method names, live addresses, flags, and
+- **Methods** (`R + ZR`): lists method names, live addresses, flags, and
   signatures directly from `Il2CppClass.methods`; no `dump.cs` is required.
 - **Expandable Collections**: Arrays and Lists can be expanded to inspect their elements.
 - **String Decoding**: `System.String` types are automatically dereferenced and displayed as readable text (e.g., `"Player_1"`).

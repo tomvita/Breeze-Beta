@@ -55,7 +55,7 @@ a section or a comment, never code.
 | `[cheat <label>]` | One cheat. The label is the cheat's name in the list (key hints are ignored when matching). |
 | `[routine <name>]` | Code used by cheats (`source =` or `{include <name>}`); not a cheat itself. |
 | `[mod <name>]` | Values a data slot of an ASM cheat's cave can be set to, one cheat each (see Mods). |
-| `[build <BID>]` | Names for one build: `name = M+offset` (main relative) or `name = 0x...` (a plain value), optionally followed by `stock XXXXXXXX` (the game's word there); and `pin <label> = M+offset` for a cave's address. | `free = M+X..M+Y`: space a cave left behind (its bytes are still in the game but belong to no cheat), which Build lets a growing cave take; Breeze writes these when a cave is shelved, discarded or moved.
+| `[build <BID>]` | Names for one build: `name = M+offset` (main relative) or `name = 0x...` (a plain value), optionally followed by `stock XXXXXXXX` (the game's word there); and `pin <label> = M+offset` for a cave's address. `free = M+X..M+Y`: space a cave left behind (its bytes are still in the game but belong to no cheat), which Build lets a growing cave take; Breeze writes these when a cave is shelved, discarded or moved.
 
 | Cheat key | Meaning |
 |---|---|

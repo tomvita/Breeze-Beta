@@ -17,7 +17,7 @@ See also: [class_primer.md](class_primer.md) for class/instance fundamentals and
   every row that points at that class, remembered per title.
 - Cheat generation support when linked addresses resolve from valid `main`-region targets.
 - Runtime metadata path that needs no `dump.cs` at all:
-  - `Methods` (`L + ZR`) in Field View for method names, addresses and signatures.
+  - `Methods` (`R + ZR`) in Field View for method names, addresses and signatures.
   - `IL2CPP map` (`Y + ZR`) in ASM Explorer to generate function names for the
     whole binary, enabling `Function Up` / `Function Down`.
   - `Visit type` to navigate from a method signature to a parameter's class.
@@ -49,8 +49,8 @@ map**). **Load field view** needs no `dump.cs` either: a saved view is reopened
 from the running game by following its saved pointer chain to the object. Only
 the `dump.cs View` itself, with its search and bookmarks, still needs the file.
 
-Runtime-only route: run **Search → Klass**, then build the function map from
-ASM Explorer with **IL2CPP map** (`Y + ZR`). See
+Runtime-only route: build the function map from ASM Explorer with **IL2CPP map**
+(`Y + ZR`) or from **Unity > IL2CPP map**. The class list it needs is made by itself. See
 [`il2cpp_runtime_metadata.md`](il2cpp_runtime_metadata.md).
 
 ### Get il2cpp Breeze helper
@@ -123,6 +123,7 @@ boundary. It runs in slices, so the screen stays live; B stops it.
 | Save candidates | Write `{object + field offset, value}` for every instance as `/switch/Breeze/unity_<field>.dat`, a normal search result: Search Manager lists it and *Continue search* narrows it |
 | Keep searched | Keep only the instances left in the newest continued search of that file (`unity_<field>(NN).dat`) |
 | Go to address | Select the instance at a hex address (the object or one of its fields) |
+| Bookmark field | Bookmark this object's field address (no chain) |
 
 Rows show the object's name after the value when its class has a string field
 (`value = 100 [money]`), which tells apart objects holding the same number.
@@ -139,7 +140,6 @@ view shows, with that field attached, so the chain screen's *Make cheat* writes
 it. On Graveyard Keeper 2, an inventory `Item`'s `count` row gave
 `MainGame.PlayerData > inventory > inventoryItem > inventory[1]`, and its
 `definition : ItemDef*` row gave `GameBalance.instance > itemDefs[311]`.
-| Bookmark field | Bookmark this object's field address (no chain) |
 
 **Find chain** walks from every static reference field through the reference
 fields the field map lists for each object's class and its parents, up to five
@@ -218,7 +218,7 @@ a small constant (58 on King's Blade, 43 on Castlevania) that looks like a
 count, so the size is read from the word after it.
 
 **When nothing is found**, the list says why: every object reachable from a
-static was searched (to five deep), the 200,000-object limit was hit, or the
+static was searched (to five deep; *Deeper* on the chain list searches further), the 200,000-object limit was hit, or the
 search was stopped with B.
 
 A typical session on a new game:
@@ -242,8 +242,8 @@ A typical session on a new game:
   name came from the runtime map instead, opens the Runtime Method List for the
   owning class with the cursor on that method.
 - `IL2CPP map` (`Y + ZR`): generate function names from live klass data. Needed
-  once per session for `Function Up` / `Function Down` when there is no
-  `dump.cs`; requires `Search -> Klass` first.
+  once per game version for `Function Up` / `Function Down` when there is no
+  `dump.cs`.
 - On that screen, `Build field map` (`Y`) writes `il2cpp_field_map.txt`: every
   class's fields with offset and type (`HPComponent::hp = +0x3C int`), for
   searching on a PC. Class lines carry `klass=[main+0x...]`, the global holding
@@ -273,7 +273,7 @@ Function names resolve from `dump.cs` when present, otherwise from the generated
 - `View class` (`R + ZL`): open field-type class details.
 - `Class Link` (`Y`): find classes/fields that link to the current class.
 - `Descendent` (`Y + ZL`): find direct child classes.
-- `Methods` (`L + ZR`): list this class's methods from live memory — names,
+- `Methods` (`R + ZR`): list this class's methods from live memory — names,
   addresses, static/virtual flags and signatures. Works without `dump.cs`.
 - `Extract` (`Minus + ZL`): pick which fields of the pointed-to class are shown
   inline on every row of that type. See *Extract (inline field display)* below.

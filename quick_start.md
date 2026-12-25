@@ -18,7 +18,7 @@ This guide covers the fastest way to get cheats running with Breeze.
 
 ### 2. Loading & Using Cheats
 
-Breeze asks on first run how you will use it. Pick **Player** to hide the items a beginner does not need. To change it later, press `L + ZR` to open Focused Actions and use **Load layout**: **Player** for the simple view, **All** for every button.
+Breeze asks on first run how you will use it. Pick **Play with cheats** to hide the items a beginner does not need. To change it later, press `L + ZR` to open Focused Actions and use **Load layout**: **Player** for the simple view, **All** for every button.
 
 Breeze automatically finds cheats for your running game from its online database.
 

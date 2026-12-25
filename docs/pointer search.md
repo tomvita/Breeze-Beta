@@ -26,7 +26,7 @@ Here is the complete workflow to perform a pointer search in Breeze, starting fr
 
 1. **Initiate from Memory Explorer**: Find the target memory address (e.g., Player HP or dynamic value). Inside the **Memory Explorer**, press the **JumpBack** button (`ZR + Y`) to start the pointer search.
 2. **Name the Search**: Enter a name/label for the search when prompted (e.g., `Energy`). This name acts as the label for any bookmarks created and added by this process.
-3. **Configure Search Parameters**: Setup parameters (such as `search_range`, `last_range`, and `num_offsets`) based on the game's architecture.
+3. **Configure Search Parameters**: Setup parameters (such as `search_range`, `Final offset range`, and `num_offsets`) based on the game's architecture.
 4. **Run the JumpBack Search**:
    - Use the **Start** (`L`) button and the **next depth** (`R`) button to climb back through pointer levels.
    - **Start is optional**: You can skip pressing `Start` directly, as pressing `next depth` will automatically perform the start operation if it has not been done yet.
@@ -49,9 +49,9 @@ When configuring a pointer search (climbing up the chain from a dynamic target a
 * **What it does**: The maximum offset allowed between a node address and a candidate source pointer on each hop up the chain.
 * **Tuning**: Checked on every depth step. If any struct or class along the path is larger than `search_range`, the chain will break. For Unity (IL2CPP) and Unreal Engine games, a wider range of `0x2000` to `0x10000` (or more) is recommended to prevent chains from breaking on large objects.
 
-### `last_range`
+### `Final offset range`
 * **What it does**: The maximum offset allowed for the final hop from the static address in `main` into the first heap node.
-* **Tuning**: This is checked only when a candidate source pointer is found in the `main` module. If the offset is within `last_range`, the pointer chain is recorded as a bookmark; otherwise, it is discarded. On Unity (IL2CPP) games, this should typically not be set below `0xC0` to account for static-fields offsets (e.g., `0xA8`, `0xB8`, `0xC0`).
+* **Tuning**: This is checked only when a candidate source pointer is found in the `main` module. If the offset is within `Final offset range`, the pointer chain is recorded as a bookmark; otherwise, it is discarded. On Unity (IL2CPP) games, this should typically not be set below `0xC0` to account for static-fields offsets (e.g., `0xA8`, `0xB8`, `0xC0`).
 
 ### `num_offsets`
 * **What it does**: The number of candidate source pointers per node that are kept when moving to the next search depth.

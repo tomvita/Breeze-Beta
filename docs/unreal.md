@@ -20,12 +20,11 @@ Primary output:
 ## Main Unreal menu actions
 
 From the Unreal menu, Breeze currently exposes:
-- `Scan UE Profile`: scans and writes UE profile offsets/config. If the current profile is still valid, the first press skips scanning (fast path). Press again immediately to force a full rescan.
-- `UE Root Chain (profile)`: resolves chain from profile and enables Explorer.
-- `Export UE Func Map`: fast function map export.
-- `Export UE Func Map (Extended)`: slower fallback scan path for more coverage.
-- `Function Explorer`: reads `ue_function_map.txt` and browses function rows.
-- `UWorld Explorer`: browses resolved runtime chain state.
+- `Browse UE Objects` (`X`): finds the game's objects by following references, and lists them by class.
+- `UWorld Explorer` (`L`): browses the resolved runtime chain. It uses the saved profile, and scans the game and resolves the chain by itself when there is none that works.
+- `Function Explorer` (`R`): reads `ue_function_map.txt` and browses function rows.
+- `Attributes (GAS)` (`Y`): the player's Gameplay Ability System attributes, with Make cheat.
+- `Export UE Func Map` (`+`): writes the function map. It asks whether to use the slower extended scan, which finds more.
 
 ## UE Class Field View (Memory Explorer / Gen2)
 
@@ -78,14 +77,14 @@ Breeze relies on UE runtime semantics directly:
 
 ## UWorld chain workflow
 
-`UE Root Chain (profile)` uses profile offsets (`ue_profile.ini`) to resolve runtime anchors like:
+`UWorld Explorer` uses profile offsets (`ue_profile.ini`) to resolve runtime anchors like:
 - `UWorld`
 - `GameInstance`
 - `LocalPlayers`
 - `PlayerController`
 - Pawn / movement-related objects
 
-When resolution succeeds, `UWorld Explorer` can inspect these objects and related fields.
+When resolution succeeds, it can inspect these objects and related fields.
 
 ### Chain Node Picker (L button)
 

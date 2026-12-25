@@ -52,7 +52,7 @@ Press the button to step through the modes.
 
 Things to know:
 
-- **Text entry.** Anything that asks for text first brings Breeze to the front as full-screen Breeze, because the on-screen keyboard cannot be used over the game. After typing, HOME returns to the game and the next HOME shows the overlay again.
+- **Text entry.** Breeze has its own on-screen keyboard, which works over the game like any other Breeze screen.
 - **Other overlays.** While Breeze is shown, Tesla / Ultrahand overlays and Nintendo's long-press HOME overlay do not answer their buttons. Press HOME to hide Breeze first and both work as usual.
 - **Screenshots.** A screenshot taken while the overlay is shown includes it.
 - **Cost.** A frame is drawn only when the menu changes, so an idle overlay costs the game almost nothing.

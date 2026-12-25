@@ -4,7 +4,7 @@ Breeze beta109.01 can browse Unity IL2CPP methods and build ASM Explorer functio
 
 ## Quick Start
 
-1. Open a class Field View and select **Methods** (`L + ZR`) to inspect that class. Breeze runs a lightweight Klass scan automatically if needed.
+1. Open a class Field View and select **Methods** (`R + ZR`) to inspect that class. Breeze runs a lightweight Klass scan automatically if needed.
 2. To name functions across the executable, open **Unity > IL2CPP map** from the Main Menu (or **IL2CPP map**, `Y + ZR`, in ASM Explorer) and press **X** to build the function map. Press **Y** to build the field map.
 3. Return to ASM Explorer. Function names and **Function Up** / **Function Down** are available immediately.
 
@@ -17,9 +17,9 @@ Rows show a method's static (`S`), virtual (`V`), and abstract (`A`) flags; name
 | ASM Explorer | X | Open the selected method's live address. |
 | Class field | R | Open the current class's Field View. |
 | Visit type | Y | List classes and structs in the selected signature. |
-| Resolve type names | L + ZR | Resolve runtime type placeholders to class names. |
+| Resolve type names | R + ZR | Resolve runtime type placeholders to class names. |
 | Build function map | Y + ZR | Open the IL2CPP function-map builder. |
-| Write to file | Minus + ZR | Append methods and layout diagnostics to `runtime_methods.log`. |
+| Write to file | Right Stick Down + ZR | Append methods and layout diagnostics to `runtime_methods.log`. |
 
 In the Visit Type menu, press **X** for the selected type's Field View or **Y** for its methods.
 

@@ -85,7 +85,7 @@ The left panel lists the layout files. The one in effect is marked `(in effect)`
 | Switch view (to All) | L + ZR | Switches the menu you came from between Focused Actions and All Actions. The label names the view it will switch to. |
 | Dynamic | (none) | Turns Dynamic view on or off for the menu you came from. With it on, the action panel shows only the buttons of the shift keys you are holding: none, ZL, ZR or ZL + ZR. |
 | Load layout | Y | Loads the selected layout file and applies it at once. Built-in layouts are shown in green. |
-| Customize actions | L | Opens the action panel full screen in four columns to choose which actions are in Focused Actions. `A` includes or removes, `-` cuts, `+` pastes at the cursor, `B` finishes. |
+| Customize actions | L | Opens the action panel full screen in four columns to choose which actions are in Focused Actions. `A` includes or removes, `-` cuts, `+` pastes at the cursor, `B` finishes. Reads **Finish customizing** while you edit. |
 | Training mode: OFF | (none) | Turns Training mode on or off. While it is on, every action you use is added to Focused Actions. |
 | Save layout | X | Saves the current focus of every menu into the selected layout file. Refused on a built-in layout. |
 | Rename layout | (none) | Renames the selected layout file. Refused on a built-in layout. |
@@ -94,6 +94,7 @@ The left panel lists the layout files. The one in effect is marked `(in effect)`
 | Reset all shortcuts | Left Stick Click | Resets all shortcuts to their factory defaults, including the Focused Actions manager and Search Manager shortcuts that share the same menu. |
 | Clear all shortcuts | Right Stick Click | Removes all custom shortcuts. |
 | Clear focus for this menu | (none) | Clears Focused Actions only for the menu you were working on and shows All Actions there. Other menus are unchanged. |
+| Toggle overlay pause | Y + ZR | In Overlay mode, pauses the game while Breeze is shown, or lets it run. The same switch as **Overlay pauses game** in Settings. |
 | Restart Breeze | B + ZR | Saves the settings and restarts Breeze. |
 | Back | B | Returns to the previous menu. |
 
@@ -111,6 +112,7 @@ The main entry point of the application, providing access to all major features.
 | Download | - | Opens the Download Menu. |
 | hbmenu | B + ZR | Leaves Breeze and returns to hbmenu. This was **Exit** on `B` before beta123.10. |
 | Settings | + | Opens the Settings Menu. |
+| Diagnostics | R + ZR | Lists the versions, sysmodules, running game and newest crash reports a problem report needs, and can write them to a file. |
 | SwitchU | Left Stick Click | Exits to hbmenu so that the next HOME press opens the SwitchU menu. Shown only when the SwitchU menu is installed. |
 | Game Information | Y | Opens the Game Information screen. |
 | Gen2 Action | Right Stick Click | Review break point data and generate ASM script. |
@@ -172,6 +174,12 @@ This menu provides more advanced cheating functionalities.
 | Show Notes | ZL + Minus | Display saved notes for the selected cheat. Notes can record requirements, conflicts, controls, provenance, or testing results. |
 | AOB 2 cheat | B + ZL | Select one .aob file and create a cheat containing one original-instruction write line for every matching occurrence. Review all lines; target_index identifies the original hook's position. |
 | Reset CheatVM | Left Stick Click + ZL | Closes and reopens the cheat process and reloads the cheats from file. Frozen addresses and cheat edits not written to file are lost, so it asks twice. |
+| Install from source | ZL + ZR + Y | Builds every cheat of the game's cheat source file (`<TitleID>.ini`) that is not in the list. See [Cheat source](cheat%20source.md). |
+| Import scripts to source | (none) | Writes the loaded ASM and pointer cheats into the cheat source file. |
+| Shelf | (none) | Lists the cheats of the source file that were deleted from the list, to restore or discard. |
+| Move cheats from earlier build | ZL + ZR + X | After a game update, moves the old version's cheats to this one. Offered when this version has no cheat file. See **[Moving Cheats After a Game Update](cheat%20move%20guide.md)**. |
+| Assist move | (none) | Places the cheats a move left behind: pick the new address from the game's function or the class's variables, or type it; + puts the cheats back into the cheat file. See **[A cheat that did not move](cheat%20move%20guide.md#a-cheat-that-did-not-move)**. |
+| Merge into | (none) | Moves this cheat's code patches into the cheat you name. Its own name converts it in place; a new name renames it. |
 
 ## Make cheat
 
@@ -180,6 +188,7 @@ Opened by **Make cheat** (`R + ZL`) on the Cheats screen. Lists the rows of the 
 | Button Name | Default Shortcut | Action |
 |---|---|---|
 | Make cheat | X | Make a cheat from the row under the cursor: asks the recipe's values and the key, then adds the cheat switched on and saves the cheat file. |
+| Execute cheat | ZR + X | Does the row's code once now, without making a cheat. |
 | Search | Y | Show only rows containing every typed word (empty shows all). |
 | Filter > / Filter < | R / L | Step through the values of the recipe's filter column, or all. |
 | Mark | - | Mark or unmark the row. |
@@ -192,7 +201,7 @@ Opened by **Make cheat** (`R + ZL`) on the Cheats screen. Lists the rows of the 
 
 This menu provides extended functionalities for cheat management.
 
-Accessed by pressing `ZR + ZL` in the Advance Cheat Menu.
+Accessed by pressing `ZL + ZR + Plus` (**More**) in the Advance Cheat Menu.
 
 | Button Name | Default Shortcut | Action |
 |---|---|---|
@@ -201,8 +210,6 @@ Accessed by pressing `ZR + ZL` in the Advance Cheat Menu.
 | Make AOB | ZR + Right | Create or retain version-3 `.aob` files for all eligible ASM cheats. |
 | Make AOB M | (none) | For cheats skipped by Make AOB, create `label.index.aob` for type-0 code writes outside the final 4 KB code-cave page. |
 | Load AOB | ZR + Left | Process every `.aob` in the game directory; each resulting cheat has one line per occurrence. |
-| Move cheats from earlier build | ZL + ZR + X | After a game update, moves the old version's cheats to this one. Offered when this version has no cheat file. See **[Moving Cheats After a Game Update](cheat%20move%20guide.md)**. |
-| Assist move | (none) | Places the cheats a move left behind: pick the new address from the game's function or the class's variables, or type it; + puts the cheats back into the cheat file. See **[A cheat that did not move](cheat%20move%20guide.md#a-cheat-that-did-not-move)**. |
 | Rebase | ZR + Down | Opens the Rebase Menu, which carries cheats to a new version of the same game. |
 | Remove atm cheats | (none) | Remove cheat file from atmosphere's content directory. |
 | Delete all Cheats | - | Remove all cheats from the cheatVM. |
@@ -251,7 +258,7 @@ This menu allows for direct editing of cheat codes.
 | Jump to target | ZL + Right | Runs the cheat as a dry run and opens the address it reads or writes. With more than one target it opens the Trace cheat list. |
 | Trace cheat | ZR + Right | Runs the cheat as a dry run and lists every pointer hop, read, compare and write it makes. Nothing is written to the game. |
 | Clear ASM space | ZL + Minus | Fill the code cave with 00s. |
-| Asm Composer | Y + ZL | Go to the assembly code editor. |
+| Cheat composer | Y + ZL | Go to the cheat's editor: the assembly code of an ASM cheat, or the chain and value of a pointer cheat from the cheat source file. |
 | Extract ASM | ZL + Right Stick Down | Extracts embedded assembly code from a cheat, generating labels for memory addresses and saving it to `{cheat_name}_extract.txt`. |
 | Jump to ASM | X + ZL | Go to the ASM explorer to examine code in memory. |
 | Nop | ZL + Right Stick Up | Replace the selected code with a NOP instruction. |
@@ -269,10 +276,10 @@ This menu allows for direct editing of cheat codes.
 
 ## Asm Composer Menu
 
-The Asm Composer Menu serves as a specialized Integrated Development Environment (IDE) tailored for assembly programming within Breeze. It’s engineered to streamline the entire cheat development workflow, from initial hook to final implementation.
+This is the screen that **Cheat composer** in the Edit Cheat Menu opens (it was called Asm Composer before beta127.00). It serves as a specialized Integrated Development Environment (IDE) tailored for assembly programming within Breeze. It’s engineered to streamline the entire cheat development workflow, from initial hook to final implementation.
 
 ### Workflow
-After identifying a target instruction to hook (e.g., via Gen2 menu and ASM explorer), you first create a new cheat for it. Access the `Asm Composer` through the `Edit Cheat` menu to begin writing your custom assembly logic.
+After identifying a target instruction to hook (e.g., via Gen2 menu and ASM explorer), you first create a new cheat for it. Press **Cheat composer** in the `Edit Cheat` menu to begin writing your custom assembly logic.
 
 ### Key Features
 - **File Operations**: Load and save `.asm` files from the main `/breeze/` directory or game-specific folders.
@@ -284,7 +291,7 @@ The Asm Composer equips both novices and experts with the essential tools to bui
 
 | Button Name | Default Shortcut | Action |
 |---|---|---|
-| {dynamic} | Left + ZL | Multipurpose insert template that now supports dynamic button labels (e.g., "Cycle Data Type," "Stack Template"). |
+| (changes with the line) | Left + ZL | Inserts a template. The button's label says which: **Easy Template** or **Insert Original** in an empty script, otherwise **Cycle data type**, **Stack Template** or **Return Template**. |
 | Edit | X | Edit the selected line of assembly. |
 | Load file | R | Load an assembly file from `/switch/breeze`. |
 | Load file(game dir) | R + ZL | Load an assembly file from `/switch/breeze/cheats/{game dir}`. |
@@ -292,21 +299,25 @@ The Asm Composer equips both novices and experts with the essential tools to bui
 | Load | L | Reload from file (unsaved changes will be lost). |
 | Save | L + ZL | Save the current assembly to file. |
 | Check ASM | Y + ZR | Validate the assembly code and add comments for issues. |
+| Name address | X + ZR | The number on the line becomes a name of the running build in the cheat source file. |
+| Build | B + ZR | Saves the cheat's section of the source file and rebuilds the cheat where it is. |
+| Make mod | Down + ZR | Turns the value on the line into a list of values, one cheat each. See [Cheat source](cheat%20source.md#mods). |
+| Key | Right + ZR | Asks for the buttons held for the cheat to run (`ZL+ZR+X`, empty for none) and builds. |
 | Copy | Y | Copy and push the current line to the stack. |
 | Cut | - | Cut and push the current line to the stack. |
 | Paste | + | Pop from the stack and insert the line. |
 | PasteBelow | + + ZL | Pop from the stack and insert the line below. |
 | Original | X + ZL | Insert the original assembly code that is being hooked. |
 | MergeNext | Right + ZL | Append the next line into the current one. |
-| ldr_str | Up + ZL | Multipurpose modification of ldr and str instructions. |
-| mov_fmov | Down + ZL | Change between mov and fmov instructions. |
-| X30_cmp | Right Stick | Not needed, use gen2 menu to create full script. |
-| paste A | Left Stick | Paste the value of A. |
+| LDR/STR helper | Up + ZL | Multipurpose modification of ldr and str instructions. |
+| MOV/FMOV toggle | Down + ZL | Change between mov and fmov instructions. |
+| Insert X30 match | Right Stick Click | Not needed, use gen2 menu to create full script. |
+| Insert value A | Left Stick Click | Paste the value of A. |
 | Cut the rest | - + ZL | Cut all lines below the cursor. |
 | Expand screen | R + ZR | Toggle the width of the left panel. |
 | cave_start | Y + ZL | Fix the starting address of the code cave. |
 | data_save | Right Stick Right + ZL | Insert template for data save. |
-| button_save | Right Stick Left + ZL | Insert template for using button and create button cheat. |
+| Insert button gate | Right Stick Left + ZL | Insert template for using button and create button cheat. |
 | toggle comment | B + ZL | Comment/uncomment the current line. |
 | clear copy stack | + + ZR | Empty the copy stack (inserts blank line if stack is empty). |
 | Go to memory | Right Stick Up + ZL | Go to memory explorer if on a defined address. |
@@ -319,25 +330,25 @@ Configure and initiate basic memory searches.
 
 | Button Name | Default Shortcut | Action |
 |---|---|---|
-| A= | X | Perform an 'equal to A for u32 and equal to A+-1 for f32 and f64' memory search. |
+| A= | X | Set value of A for comparison. |
 | B= | Y | Set value of B for comparison. |
 | C= | Y + ZL | Set value of C for comparison. |
-| ==A | L | Perform an 'equal to A for u32 and equal to A+-1 for f32 and f64' memory search. |
-| ==*A | L + ZL | Perform an 'equal to A for u32 and equal to A+-1 for f32 and f64' memory search. |
-| [A..B] | R + ZL | Search memory for values within the range (A..B), excluding both A and B. |
+| ==A | L | Search for values equal to A in the chosen data type. |
+| ==*A | L + ZL | Search for A as u32, f32 and f64 at once. u8 and u16 are not tried; if nothing is found, search for those with ==A. |
+| [A..B] | R + ZL | Search memory for values from A to B, including both A and B. |
 | u32 | R | Search for unsigned 32-bit integers. |
 | f32 | Right Stick Click | Search for single-precision floating-point numbers. |
 | f64 | Left Stick Click | Search for double-precision floating-point numbers. |
 | Same | Right Stick Up | Search for values identical to previous values. |
 | Diff | Right Stick Down | Search for values differing from previous values. |
-| ++ | Right Stick Right | Search for values that have incremented from previous values. |
-| -- | Right Stick Left | Search for values that have incremented from previous values. |
+| ++ | Right Stick Right | Search for values that are higher than their previous values. |
+| -- | Right Stick Left | Search for values that are lower than their previous values. |
 | <A..B> | - | Search memory for values within the range (A..B), excluding both A and B. |
 | More | ZL + ZR + Plus | Show more choices. |
 | Back | B | Go back to the previous menu. |
 | Toggle Hex mode | (none) | Toggle between hex and decimal display modes. |
 | Use BE | (none) | Toggle use of big-endian mode. |
-| ==**A | (none) | Perform an 'equal to A for u32 and equal to A+-1 for f32 and f64' memory search. |
+| ==**A | (none) | Like ==*A, but an f32 or f64 up to 1 away from A also matches (100 finds 100.4). |
 | Heap pointer | (none) | Configure search for pointer to heap. |
 | Main pointer | (none) | Configure search for pointer to main code and data segment. |
 | Main code pointer | (none) | Configure search for pointer to main code segment. |
@@ -355,10 +366,11 @@ Configure advanced memory searches with more data types and conditions.
 | s32 | Left Stick | Search for signed 32-bit integers. |
 | u64 | Right Stick Down | Search for unsigned 64-bit integers. |
 | s64 | Right Stick Left | Search for signed 64-bit integers. |
-| ptr | ZL | Search for possible pointer values. |
+| ptr | X + ZL | Search for possible pointer values. |
 | Hex | - | Change to hexadecimal format. |
 | Dec | Right Stick Up | Change to decimal format. |
 | != | Right Stick Right | Search for values not equal to a specified value. |
+| > | (none) | Search for values greater than A. |
 | [A,B] | (none) | Search for value A immediately followed by value B (B in the very next element after A). |
 | [A,,B] | (none) | Search for A with B located within the configured distance on either side of A (B can be before or after A). |
 | ++Val | (none) | Search for values incremented by a specified amount from previous values. |
@@ -429,7 +441,7 @@ The specific search mode you select will determine how these values are used. Fo
 | Pointer Search | Y + ZR | Experimental exploration on forward search of pointers, not ready for daily use. |
 | Expand screen | R + ZR | Toggle the left panel width between half and full. |
 | Edit String | ZR + Right Stick Left | Setup a string search. |
-| Toggle Hex mode | ZR + Right Stick Right | Switch search values and related addresses between hexadecimal and decimal presentation. The underlying bits do not change. |
+| Toggle Hex mode | ZR + Right Stick Right | Reads **Make64Bpair** for a STRING search, and then turns the string into two 64-bit values for an `[A,B]` search. Otherwise: switch search values and related addresses between hexadecimal and decimal presentation. The underlying bits do not change. |
 | Main only | X + ZR | Save time, if you know it is in main then only search main. |
 | A,,B distance | ZR + Right Stick Up | Set the maximum distance (in elements) between A and the other value(s) for proximity searches [A,,B] and [A.B.C]. The window extends this many elements on both sides of A. |
 | AutoContinue | ZR + Right | Automatic naming based on the filename of the previous file. |
@@ -476,7 +488,7 @@ If you have a large list of candidates, there are two primary methods for narrow
 | Add Bookmark | + | Saves the selected memory address to your bookmarks for easy access later. |
 | Mode toggle | Left Stick Click | Cycles through different display modes for memory values: `smart` (context-aware), `base` (decimal), and `hex` (hexadecimal). |
 | Memory Explorer | Right Stick Click | Opens the Memory Explorer at the selected address for a more detailed view of the surrounding memory. |
-| Bookmark | L | Opens the Bookmark Menu. |
+| Bookmark | L | Opens the Bookmark Menu. Reads **Goto Disassembly** when the candidates are code addresses, and then opens the ASM Explorer there. |
 | Page Up | Right Stick Up | Navigates to the previous page of candidates. |
 | Page Down | Right Stick Down | Navigates to the next page of candidates. |
 | Freeze100 | (none) | Freezes the next 100 candidate values starting from the cursor. |
@@ -485,7 +497,7 @@ If you have a large list of candidates, there are two primary methods for narrow
 | Set1000 | (none) | Sets the next 1000 candidates to a specified value. |
 | Revert1000 | (none) | Reverts the next 1000 candidates to their original values. |
 | Revert | L + ZL | Reverts the value at the selected address to its original value from the search. |
-| Change Type -> | R | Cycles backward through the available data types. |
+| Change Type -> | R | Cycles forward through the available data types. |
 | Change Type <- | Y + ZL | Cycles backward through the available data types. |
 | Expand menu | ZL + ZR + Plus | Switch between focused/compact and expanded action presentation so additional buttons can be selected. |
 | Back | B | Returns to the previous menu. |
@@ -498,7 +510,7 @@ If you have a large list of candidates, there are two primary methods for narrow
 | Write info to file | (none) | Exports the current list of candidates to a text file for external analysis. |
 | Save Position | Left Stick Click + ZL | Remembers the current position in the candidate list. |
 | Goto Position | Left Stick Click + ZR | Returns to the position remembered with Save Position. |
-| Add field label | X + ZL | Names what each candidate address is: the class and field it lies in. Use it to group a candidate list by label. |
+| Add field label | X + ZL | Reads **Add Klass name** in pointer search results. Names what each candidate address is: the class and field it lies in. Use it to group a candidate list by label. |
 | Class field | Y + ZL + ZR | Opens the class field view of the object the selected candidate lies in. |
 | Lua bookmark | X + ZR | Saves the selected value as a Lua bookmark, which stores its path by name so that it survives a game restart. |
 | Find chain | Y + ZR | Searches for a pointer chain from a static root to the object that holds the selected candidate (Unity and Godot games). |
@@ -552,7 +564,7 @@ Directly view and edit memory, and navigate pointer chains.
 | MoveRight | Y + ZL | Move right on the pointer chain (jumpforward). |
 | Edit Memory | X | Edit memory according to the displayed type. |
 | Add Bookmark | + | Add cursor address to bookmark. |
-| Change Type -> | R + ZL | Cycle to the previous data type. |
+| Change Type -> | R + ZL | Cycle to the next data type. |
 | Mode Toggle | Left Stick Click | Toggle between smart, base, and hex display modes. |
 | Expand menu | ZL + ZR + Plus | Show more buttons. |
 | Back | B | Go back to the previous menu. |
@@ -570,18 +582,18 @@ Directly view and edit memory, and navigate pointer chains.
 | Save to file | ZL + Right Stick Down | Write data on left panel to file. |
 | Copy | ZL + Left | Copies the value at the cursor to the explorer's paste buffer and pushes it as text onto Breeze's copy stack. |
 | Copy address | L + Left | Pushes the cursor's address as `0x...` onto Breeze's copy stack. Paste it into any keyboard with `ZL + X`. |
- | Make cheat | ZL + Down | Opens the Make cheat screen for the pointer chain in the status line: a cheat for the one value, or a loop over an array on the chain, writing a value (always, only where above or below it) or copying another field. See [Make cheat](make%20cheat.md). |
+| Make cheat | ZL + Down | Opens the Make cheat screen for the pointer chain in the status line: a cheat for the one value, or a loop over an array on the chain, writing a value (always, only where above or below it) or copying another field. See [Make cheat](make%20cheat.md). |
 | Paste | ZL + Right | Paste value. |
 | Move to A | ZL + Right Stick Left | Move to address A. |
-| Extra_menu | ZL + Minus | Switch to button arrangement for temdem display. |
+| Extra_menu | ZL + Minus | Switch to button arrangement for tandem display. |
 | Look | ZR + Plus | Look at game screen. |
 | Left | ZR + Left | Set and move left by set amount. |
 | Right | ZR + Right | Set and move right by set amount. |
-| =0000 | ZR + Left Stick Left | Shows the offset built up with the Left and Right steps and resets it to 0. |
+| =0 | ZR + Left Stick Left | Shows the offset built up with the Left and Right steps and resets it to 0. |
 | A | L + Right Stick Left | Enter a value for search. |
 | Find next | L + Right Stick Down | Search forward for address that has value A. |
 | Find previous | L + Right Stick Up | Search barkward for address that has value A. |
-| Frz_setting | B + L | Chooses how Toggle Freeze behaves for the value at the cursor. |
+| Freeze_setting | B + L | Chooses how Toggle Freeze behaves for the value at the cursor. |
 | Dump_Segment | Y + L | Dump current segment to file for search manager use. |
 | Dump_area | X + L | Dump area around current address for search manager use. |
 | Class field | Y + ZL + ZR | Opens the class field view of the object the cursor is inside. |
@@ -622,6 +634,7 @@ The ASM Explorer allows for in-depth analysis of disassembled code directly from
 | MemoryExplorer | Right Stick Click + ZL | View this address in memory explorer. |
 | Registers | ZR + Plus | Shows and edits the CPU registers, with X and V registers on separate pages. Enabled while the game is stopped. |
 | Add to Cheat | Y + ZL | Make a cheat with this ASM as the hook. |
+| Patch into cheat | B + ZL | Asks what the instruction becomes and which cheat it goes into, and makes a code patch that puts the original instruction back when the cheat is turned off. |
 | Stack | Left Stick Click + ZR | Shows the stack of the stopped thread. Enabled while the game is stopped. |
 | Back | B | Return to the previous menu. |
 | Watch instruction | L | Place a watch on this instruction and go to the Gen2 Menu for dynamic analysis. |
@@ -656,9 +669,9 @@ and cannot be hooked.
 | ASM Explorer | X | Open the selected method in ASM Explorer. |
 | Class field | R | Open the Field View for this class. |
 | Visit type | Y | List the classes and structs in the selected method's signature. |
-| Resolve type names | L + ZR | Resolve `class` / `valuetype` placeholders to real type names. One-time cost. |
+| Resolve type names | R + ZR | Resolve `class` / `valuetype` placeholders to real type names. One-time cost. |
 | Build function map | Y + ZR | Open the IL2CPP Function Map menu. |
-| Write to file | Minus + ZR | Append the list and layout diagnostics to `runtime_methods.log`. |
+| Write to file | Right Stick Down + ZR | Append the list and layout diagnostics to `runtime_methods.log`. |
 | Watch methods | ZL + Left Stick Click | Starts a method watch on every method of the class and opens the [Method Watch](#method-watch) screen: which are ever called, by whom and on which object. |
 | Break on pinned object / Break on call | X + ZL | Break and Trace at the selected method's first instruction. When the list was opened from a field view with an instance pinned, the game stops only when the method is called on that instance; otherwise at the next call on any object. |
 | Page Up | StickRUp | Previous page. |
@@ -682,7 +695,7 @@ Generates `il2cpp_function_map.txt` by walking every klass in `Klass.dat` and
 recording each method's name and address. Once built, ASM Explorer shows Unity
 function names and **Function Up / Function Down** work without `dump.cs`.
 
-Requires **Search → Klass** first. The screen reports klasses scanned, methods
+The class list (`Klass.dat`) it needs is made by itself when it is missing. The screen reports klasses scanned, methods
 written and methods skipped, and reloads the names on completion so no restart
 is needed. The build can be aborted; a partial file is still usable.
 
@@ -978,7 +991,7 @@ value. For games exported with the YoYo Compiler (YYC).
 | Button Name | Default Shortcut | Action |
 |---|---|---|
 | Edit value | Y | Write a number into the variable: a real, a bool (1 or 0) or an integer. A value the game works out again every frame returns at once. |
-| Make cheat | ZL + Plus | A cheat for the variable. A global (or a struct opened from the globals): opens Make cheat with the pointer chain filled in. An instance's variable: asks for the value and a label, and adds the variable to a hook on the object's Step event, `gmobj_<object>` in the cheat list, which needs **Add ASM** in the cheat editor once; the variable's own cheat then holds the value on every instance of the object. |
+| Make cheat | ZL + Plus | A cheat for the variable. A global (or a struct opened from the globals): opens Make cheat with the pointer chain filled in. An instance's variable: asks for the value and a label, and adds the variable to a hook on the object's Step event, `gmobj_<object>` in the cheat list, which needs **Add ASM** in the cheat editor, again after each variable you add; the variable's own cheat then holds the value on every instance of the object. |
 | Open | X | On a struct: its own variables. On anything else: Memory Explorer on the value. |
 | Filter | R | Show only the variables whose name contains the text. Empty shows all. |
 | Sort | Y + ZL | By name or by id. |
@@ -1144,6 +1157,15 @@ Opened with **Unity** on the Main Menu. Build the two maps once with **IL2CPP ma
 
 Opened with **Unreal** on the Main Menu. Its screens are described in the **[Unreal Support Guide](unreal.md)** and **[Unreal Field View and Object Browser](unreal_field_view_and_object_browser.md)**.
 
+| Button Name | Default Shortcut | Action |
+|---|---|---|
+| Browse UE Objects | X | Finds the game's objects by following references, and lists them by class. |
+| UWorld Explorer | L | The chain from the world to the player. The first use scans the game and resolves the chain by itself. |
+| Function Explorer | R | Lists the functions of `ue_function_map.txt`. |
+| Attributes (GAS) | Y | The player's Gameplay Ability System attributes, such as health, with Make cheat. |
+| Export UE Func Map | + | Writes `ue_function_map.txt`. Asks whether to use the slower extended scan. |
+| Back | B | Returns to the Main Menu. |
+
 ## Lua Menu
 
 Opened with **Lua** on the Main Menu, for games that keep their data in a Lua state. See **[Lua Tools](lua.md)**.
@@ -1193,14 +1215,14 @@ The settings menu allows users to configure various aspects of Breeze's behavior
 | RemoveFocused_key | (none) | Defines the key that removes the selected action from Focused Actions. |
 | FocusedActions_key | (none) | Defines the key that opens Focused Actions management from any menu. |
 | radial_modeKey | (none) | Defines the key that enters radial selection with the left stick. This key can no longer be part of a shortcut. |
-| Theme | (none) | Selects the light or dark theme. |
+| Theme | (none) | Steps through the system, light and dark theme. |
 | Use alt color | (none) | Replaces Breeze's text colour with the one in `/switch/Breeze/alt_color.ini`. |
 | Prerelease updates | R | Lets update checks offer prerelease builds of Breeze. |
 | PC connect | (none) | Turns PC connect on or off. When on, the label shows the address and the code a PC needs. See the Breeze PC App Guide. |
 | Save setting | B | Saves the changes and leaves this menu. |
 | Reinstall gen2 fork | - | Installs or updates the dmnt.gen2 sysmodule that captures data for ASM cheats, to the version bundled with Breeze. Reads **Install gen2 fork** when it is not installed. |
 | Uninstall gen2 fork | (none) | Removes the dmnt.gen2 fork and restores Atmosphere's default dmnt settings. |
-| Install Noexes | (none) | Installs the custom sysmodule for JNoexs and PointerSearchSE. |
+| Install Noexes | (none) | Installs the custom sysmodule for JNoexs and PointerSearchSE. Reads **Uninstall Noexes** when it is installed. |
 | Search Code Segment | (none) | Toggles whether searches include the code segment. |
 | Search Main only | (none) | Toggles whether searches cover only the main segment. |
 | HOME daemon | (none) | Turns the HOME daemon on or off from the next restart. Reads **Install HOME daemon** or **Update HOME daemon** when one is needed; press twice to confirm. See HOME Toggle and Overlay Mode. |

@@ -277,6 +277,10 @@ builds.
 
 ## 9. After a game update
 
+From beta128.08 **Move cheats from earlier build** (Cheats screen, ZL + ZR + X) writes the
+new `[build]` section for you: see [Moving cheats after a game update](cheat%20move%20guide.md).
+By hand:
+
 1. Find the new addresses of the names (an AOB search, or the function map).
 2. Add a `[build <new build id>]` section with the same names. Diagnostics
    (below) shows the build id of the running game.

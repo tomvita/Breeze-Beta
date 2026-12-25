@@ -4,7 +4,7 @@ Breeze's Lua subsystem does for PUC-Rio Lua games what the IL2CPP and Unreal
 tools do for theirs: it finds the runtime's own description of the game's data
 and lets you work by name instead of by address.
 
-It targets Lua 5.1 - 5.4. LuaJIT is a different runtime -- NaN-boxed values,
+It targets Lua 5.2 - 5.4. Lua 5.1 is recognised but not supported. LuaJIT is a different runtime -- NaN-boxed values,
 32-bit GC references -- and is not handled.
 
 ## Why a Lua game needs its own tool

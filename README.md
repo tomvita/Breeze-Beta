@@ -15,11 +15,11 @@ This project started as a rewrite of the features implemented in EdiZon SE. Over
 
 ## Features
 -   **Cheat Code Management**: Toggle, edit, and manage cheats from multiple sources.
--   **Cheat Code Editor**: Integrated disassembler, assembler, and loop creator. Extract ASM from existing cheats, edit in the integrated ASM Composer.
+-   **Cheat Code Editor**: Integrated disassembler, assembler, and loop creator. Extract ASM from existing cheats, edit in the integrated Cheat composer.
 -   **ARM64 Instruction Support**: Assemble and disassemble ARM64 instructions.
 -   **Memory Tools**: Search, edit, freeze, and bookmark memory with static offsets or pointer chains.
 -   **Advanced Debugging**: Set memory breakpoints and watch instructions.
--   **ASM Composer**: Build ASM cheats efficiently. One-click templates for common hacks.
+-   **Cheat composer**: Build ASM cheats efficiently. One-click templates for common hacks.
 -   **Unity (IL2CPP) Analysis Workflow**: Inspect live classes, fields, methods, and signatures; build ASM Explorer function maps directly from game memory; or use `dump.cs` for additional detail.
 -   **Class Field View & Persistence**: Inspect Unity, Unreal, and native C++ objects; pin live offsets, navigate class relationships, and cache inferred layouts.
 -   **Native Function Discovery**: Recover function boundaries, calling-convention signatures, and script binding names in stripped C++ games.

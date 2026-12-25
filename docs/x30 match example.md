@@ -36,7 +36,7 @@ This example assumes you have already identified the memory address that control
 8.  **Refine with x30 Match:**
     Since the instruction we are watching is generic, we need a way to distinguish when it's accessing our target Y velocity versus other data. We can achieve this by using the `x30` register. The `x30` register holds the return address of the function, allowing us to identify the "context" of the memory access. By matching this context, we can create a cheat that only activates when the Y velocity is being modified during a jump.
 
-    Execute the "moonjump1" watch again, but this time with `Next stack_check=5`. This tells Breeze to inspect the call stack.
+    Execute the "moonjump1" watch again, but this time with `Return slot/count=5`. This tells Breeze to inspect the call stack.
 
 9.  **Locate the Target Address in the Stack:**
     To make the target address easier to find, you can freeze the game mid-jump. With the watch results displayed, set the offset to `44`. This specific hook loads two registers and our target is the second one so we need to adjust the offset that Breeze set automatically.
@@ -54,7 +54,7 @@ This example assumes you have already identified the memory address that control
    ![2025090810121000-CCFA659F4857F96DDA29AFEDB2E166E6](https://github.com/user-attachments/assets/1554e02e-97e0-4c04-8696-31082c93aa90)
 
 12. **Test Different x30 match candidates:**
-    Select the line and select the column using `Next stack_check` value. Generate the asm code with "make match 1". Test to see if you have the cheat that you want. 
+    Select the line and select the column with `Cursor Left` and `Cursor Right`. Generate the asm code with **ASM match selected return**. Test to see if you have the cheat that you want. 
    ![2025090810131500-CCFA659F4857F96DDA29AFEDB2E166E6](https://github.com/user-attachments/assets/035236da-3db7-4307-b466-1655763c7813)
 
    

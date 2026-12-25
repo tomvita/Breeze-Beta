@@ -37,7 +37,7 @@ The pages below describe the older tools in Memory Explorer, which still work.
 
 1. Launch your GameMaker game, then open Breeze.
 2. Open **Memory Explorer**.
-3. Press the **Extra** button, then choose **RValue mode**. Default short cuts ZR + Dpad up then ZR + Lstick down.
+3. Press **Extra_menu** (`ZL + Minus`), then **RValue View (GameMaker)** (`ZR + Left Stick Down`).
 
 Breeze scans the game's memory for the `data.win` container the first
 time you enter RValue mode. This takes a while the very first
@@ -86,11 +86,12 @@ pointer, or **X+ZL** to edit the value in place (Breeze writes only the
 ## Browsers
 
 Three browsers list GameMaker resources by name. All three are
-paginated, support keyboard filtering, and live on the left panel.
+paginated, support keyboard filtering, and live on the left panel. They
+are opened from RValue mode.
 
 ### Scripts (SCPT)
 
-From the **Extra** palette in Memory Explorer choose **Script list**.
+In RValue mode press **Browse scripts (SCPT)** (`+`).
 
 - Rows: `[id] RVA=0x… script_name` (once Breeze has resolved the
   script's code address) or `[id] code_id=N script_name` (when it
@@ -98,25 +99,25 @@ From the **Extra** palette in Memory Explorer choose **Script list**.
 - Press **A** on a row to jump into ASM Explorer at that script's
   code. If Breeze hasn't located the script's address yet, a popup
   explains why.
-- Press **A + ZL** to show id / code_id / name in a popup.
+- Press **R** (**Show details**) to show id / code_id / name in a popup.
 - **Y** opens the keyboard filter, **X** clears it.
 
 ### Objects (OBJT)
 
-Shortcut: **L + ZR** from Memory Explorer.
+In RValue mode press **Browse objects (OBJT)** (`ZR + Plus`).
 
 - Rows: `[index] obj_name`.
 - Useful for matching the index shown in `OBJECT = …` rows.
 
 ### Variables
 
-From the **Extra** palette choose **Variable list**.
+In RValue mode press **Browse variables (VARS)** (`Y`).
 
 - Rows: `[id] variable_name`. If the game ships variable scope
   information (some builds don't), a `(scope)` tag is added — e.g.
   `(Global)`, `(Self)`, `(Local)`, `(obj_player)`.
-- **A** runs **Find slots** for the highlighted variable (see below).
-- **Y** opens the keyboard filter, **X** clears it.
+- **X** runs **Find slots (heap)** for the highlighted variable (see below).
+- **Y** opens the keyboard filter. **Clear filter** has no key: pick the button.
 
 ---
 
@@ -127,7 +128,7 @@ game's heap and list every address that looks like a slot for that
 variable.
 
 1. Open the variable list, highlight the variable you want.
-2. Press **A** → **Find slots**.
+2. Press **X** (**Find slots (heap)**).
 3. Breeze scans the heap and opens a results sub-menu showing each hit
    as `0x…address  -> 0x…value`.
 4. Press **X** (or **A**) on any hit to open Memory Explorer at that

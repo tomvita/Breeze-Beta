@@ -373,7 +373,7 @@ different process cannot serve stale addresses.
 
 ## 6. Menus
 
-**Unreal entry** — was 6 actions, now 4. `Scan UE Profile` and `UE Root Chain`
+**Unreal entry** — was 6 actions, now 5. `Scan UE Profile` and `UE Root Chain`
 were always used in that order, and getting it wrong left the Explorer greyed out
 with no hint; they are folded into `UWorld Explorer`, which now scans and
 resolves on demand.
@@ -383,6 +383,7 @@ resolves on demand.
 | X | Browse UE Objects (runs/loads the graph walk, then opens) |
 | L | UWorld Explorer |
 | R | Function Explorer |
+| Y | Attributes (GAS) |
 | + | Export UE Func Map (prompts for the slow extended scan) |
 
 **Object browser**
@@ -401,8 +402,7 @@ resolves on demand.
 > chord toggles the tutorial overlay globally. Use `A+ZL` (as `script_list.cpp`
 > does).
 
-**UObject view** — added `StickR` ↑/↓ paging alongside the existing `ZL+L` /
-`ZL+R`.
+**UObject view** — `StickR` ↑/↓ page through the rows (`ZL+L` / `ZL+R` no longer do).
 
 | | |
 |---|---|

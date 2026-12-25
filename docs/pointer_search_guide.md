@@ -37,14 +37,15 @@ Once inside, the left panel shows the current node list. The first time you arri
 
 ## 3. Search Parameters
 
-Five parameters control the search:
+Six parameters control the search:
 
 | Parameter | Default | What it does |
 |---|---|---|
 | `search_range`   | `0x800`  | Maximum offset between a node and a candidate source pointer during the climb up the chain. |
-| `last_range`     | `0x100`  | Maximum offset of the final hop **into `main`**. A chain only becomes a recorded bookmark if the offset from the static slot in `main` to the heap node it points at is within this value. |
+| `Final offset range`     | `0x100`  | Maximum offset of the final hop **into `main`**. A chain only becomes a recorded bookmark if the offset from the static slot in `main` to the heap node it points at is within this value. |
 | `num_offsets`    | `2`      | How many candidate source pointers per node are kept when stepping to the next depth. |
 | `Max per node`   | `10000`  | Caps how many sources any single node can spawn — the default is effectively "no cap"; lower it if one heavily-referenced node is flooding the result set. |
+| `Max edge/node`  | `64`     | Incoming edges kept per node. 0 is unlimited. |
 | `search_depth`   | `4`      | Maximum depth that **Goto depth** will iterate to automatically. |
 
 ---
@@ -77,13 +78,13 @@ A wide `search_range` only blows up the search when `num_offsets` is also high. 
 
 This is why a large range is affordable on Unity / IL2CPP games: managed object references always point to the very start of the target object, so the closest candidate that `num_offsets = 1` keeps is almost always the correct one. The wide range just makes sure you don't miss a chain that happens to pass through a large class struct or static-fields block at some unknown depth.
 
-### `last_range` — the hop from `main` into the heap
+### `Final offset range` — the hop from `main` into the heap
 
-`last_range` is checked **only** when a candidate source pointer is found inside the `main` module. At that moment, Breeze decides whether to record a bookmark by checking the offset from the static slot in `main` to the heap node it points at: if that offset is within `last_range`, the bookmark is written; otherwise it is silently dropped even though the chain successfully reached `main`.
+`Final offset range` is checked **only** when a candidate source pointer is found inside the `main` module. At that moment, Breeze decides whether to record a bookmark by checking the offset from the static slot in `main` to the heap node it points at: if that offset is within `Final offset range`, the bookmark is written; otherwise it is silently dropped even though the chain successfully reached `main`.
 
-So `last_range` is **not** about the bottom of the chain near your dynamic target — it is about the **top**, the single hop from a static address into the first heap node.
+So `Final offset range` is **not** about the bottom of the chain near your dynamic target — it is about the **top**, the single hop from a static address into the first heap node.
 
-#### Sizing `last_range` on Unity (IL2CPP)
+#### Sizing `Final offset range` on Unity (IL2CPP)
 
 On Unity, the chain almost always lands in `main` at the `Il2CppClass -> static_fields` slot, whose offset depends on the IL2CPP metadata version of the game:
 
@@ -93,22 +94,22 @@ On Unity, the chain almost always lands in `main` at the `Il2CppClass -> static_
 | 25–28 | `0xB8` |
 | 29+   | `0xC0` |
 
-Adjacent class-level slots at `0xA0`, `0xB0`, `0xC8` and similar also appear in real games. The default `last_range = 0x100` is chosen to sit just above `0xC0` so it covers every known static-fields offset with a small margin.
+Adjacent class-level slots at `0xA0`, `0xB0`, `0xC8` and similar also appear in real games. The default `Final offset range = 0x100` is chosen to sit just above `0xC0` so it covers every known static-fields offset with a small margin.
 
-> Do **not** drop `last_range` below `0xC0` on a Unity game. The static-fields hop will be skipped and you will get zero bookmarks even though the chain visibly reaches `main`.
+> Do **not** drop `Final offset range` below `0xC0` on a Unity game. The static-fields hop will be skipped and you will get zero bookmarks even though the chain visibly reaches `main`.
 
-For locking onto the static-fields hop specifically, use the **do B8 scan** button in the Jump Back menu — it probes `0xA8`, `0xB8`, and `0xC0` directly.
+For locking onto the static-fields hop specifically, use the **Unity B8 pointer scan** button in the Jump Back menu — it probes `0xA8`, `0xB8`, and `0xC0` directly.
 
-#### Sizing `last_range` on other engines
+#### Sizing `Final offset range` on other engines
 
-| Situation | `last_range` |
+| Situation | `Final offset range` |
 |---|---|
 | Default — works for IL2CPP and most native games | `0x100` (default) |
 | Native code where the static slot in `main` points at a struct base | `0x10`–`0x100` |
 | Unreal Engine or custom engines where the main slot may point further into a struct | `0x400`–`0x2000` |
 | Last resort — chain reaches `main` but produces no bookmarks | raise until bookmarks appear |
 
-When in doubt, leave `last_range` at the default `0x100`. The win from making it smaller is small; the cost of making it too small is "the search finds nothing."
+When in doubt, leave `Final offset range` at the default `0x100`. The win from making it smaller is small; the cost of making it too small is "the search finds nothing."
 
 ---
 
@@ -176,13 +177,13 @@ A pointer chain that resolves correctly *right now* is not necessarily a stable 
 | One step toward static | **next depth** (`R`) |
 | Auto-run to `search_depth` | **Goto depth** (`+ + ZL`) |
 | Tune the per-hop range | `search_range` (`Right + ZL`) |
-| Tune the main-to-heap range | `last_range` (`Right + ZR`) |
+| Tune the main-to-heap range | `Final offset range` (`Right + ZR`) |
 | Restrict candidates per node | `num_offsets` (`Left + ZL`) |
 | Cap auto-mode depth | `search_depth` (`+`) |
 | Snapshot before retry | **Save_Map** (`RStick Down + ZL`) |
 | Restore snapshot | **Load_Map** (`RStick Up + ZL`) |
 | Drop a known-bad offset | **Delete Offset** (`-`) |
-| Probe the IL2CPP static-fields hop | **do B8 scan** |
+| Probe the IL2CPP static-fields hop | **Unity B8 pointer scan** |
 | Validate after restart | **Perform Clean up** in Bookmark menu (`- + ZL`) |
 
 ---

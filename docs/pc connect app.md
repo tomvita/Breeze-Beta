@@ -183,7 +183,7 @@ The third row sends the PC's keyboard and a controller plugged into the PC to th
 
 ### Before you start
 
-- Breeze has to keep running while the game is on screen. That needs the HOME daemon with the Home toggle on **Keep** or **Overlay**.
+- Breeze has to keep running while the game is on screen. That needs the HOME daemon with the Home toggle on **No restart** or **Overlay**.
 - The virtual controller presses whatever is in front on the Switch. While Breeze is on screen that is Breeze's menus. Press **Hide** (or **HOME**) so that the game is in front.
 
 ### Turning it on
@@ -248,7 +248,7 @@ With Breeze hidden, a mouse click on the screen is a touch on the game's screen 
 ### Good to know
 
 - The screen in the app is a few pictures a second. It is there to see where you are; to play, watch the Switch or the TV.
-- Game input uses a connection of its own, so a press does not wait behind a picture. With the file manager open as well, the app holds all three of PC connect's connections, and no other program can connect.
+- Game input uses a connection of its own, so a press does not wait behind a picture. The file manager and the disassembler use one each too. PC connect takes six connections at once (three up to beta128.12).
 - If the connection is lost while a button is down, Breeze lets go of everything by itself.
 - After the Switch has slept, the virtual controller is attached again by the next press, and the app takes the chosen player slot again within two seconds.
 
@@ -531,7 +531,7 @@ Double-click a line whose value is an address to follow it: into the listing for
 | `ModuleNotFoundError: No module named 'pcconnect'` (or `pcconnect_album`, `pcconnect_files`, `pcconnect_text`) | The app's files are not all in the same folder. |
 | `disconnected: ... (retrying)` | Breeze is not running, PC connect is off, or the address is wrong. The app tries again every 3 seconds. |
 | `disconnected: ... wrong code ...` | The code does not match the one Settings > PC connect shows. Start the app with the right address and code on the command line. |
-| The connection closes at once | Three programs are already connected. The main window, the file manager, Game input and the disassembler each use one: close one of them. |
+| The connection closes at once | Six connections are already in use (three up to beta128.12). The main window, the file manager, Game input and the disassembler each use one: close one of them. |
 | **Disassembler** says it needs capstone | Run `python -m pip install capstone`. |
 | The C pane says Ghidra, the JDK or pyghidra is missing | Press **Download and set up**, or pick the folders of the copies you have. |
 | Starting the app again does nothing but bring a window forward | That is the app already running. Tick **Multiple instances** to run more than one. |

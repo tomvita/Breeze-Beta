@@ -11,8 +11,7 @@ Unity games are now first-class targets in Breeze. With IL2CPP-aware `dump.cs` i
 - Main workflows: class/field discovery, live memory inspection, pointer-chain-based restoration, and cheat generation.
 
 Beta109.00 adds live method names, addresses, signatures, type navigation, and
-on-device ASM Explorer function-map generation. Start with **Search → Klass**,
-then use **Methods** (`L + ZR`) in Field View or **IL2CPP map** (`Y + ZR`) in
+on-device ASM Explorer function-map generation. Use **Methods** (`R + ZR`) in Field View or **IL2CPP map** (`Y + ZR`) in
 ASM Explorer. See [`il2cpp_runtime_metadata.md`](il2cpp_runtime_metadata.md).
 
 ## Core Data Source

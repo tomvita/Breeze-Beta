@@ -5,7 +5,7 @@ This guide explains how to find a caller's identification (the saved `x30` value
 ### Steps
 
 1.  **Watch the Target Code**
-    First, watch the line of code that accesses the target address. Set `stack_check` to the maximum supported value (e.g., 5). This watch will capture every time this code line accesses memory. Depending on how many entities use this utility function, you may get many hits.
+    First, watch the line of code that accesses the target address. Set `Return slot/count` to the maximum supported value (e.g., 5). This watch will capture every time this code line accesses memory. Depending on how many entities use this utility function, you may get many hits.
   
 2.  **Identify the Correct Access**
     You must have a way to identify which captured access is your target. Often, the value itself is unique, making it easy to spot. If not, you'll need to check the address to find the correct one.
@@ -30,7 +30,7 @@ This guide explains how to find a caller's identification (the saved `x30` value
     Use the "Cursor Left" and "Cursor Right" buttons to navigate to the `x30` or stack value; `[]` brackets will enclose your selection of stack value when there is no `[]` the x30 value is selected. The status line on the right panel will show "Count=", indicating how many times the selected value has occurred in the capture session. A large count generally indicates that a cheat using this condition will execute at a higher frequency. The default sort of the x30 is lower address first, use the sort by count button to sort it by count, the stack value is sorted by lower offset from SP.
 
 8.  **Create the Assembly Match**
-    Use the "Make Match 1" button to create an assembly template. This template will include the necessary condition to match the `x30` or stack entry you selected.
+    Use the **ASM match selected return** button to create an assembly template. This template will include the necessary condition to match the `x30` or stack entry you selected.
 
 
 

@@ -24,7 +24,7 @@ lost while you look.
 
 | | |
 |---|---|
-| **The gen2 fork** | `atmosphere/contents/010000000000d609`, version **v0.16** or later. Without it there is no **Gen2 Action** button on the main menu at all; with an older one Breeze says *"Please goto settings to install gen2 fork"*. Settings has an Install/Update button for it. |
+| **The gen2 fork** | `atmosphere/contents/010000000000d609`, in the version that comes with your Breeze (**v0.21** with beta129.12). Without it there is no **Gen2 Action** button on the main menu at all; with another version Breeze says *"Please goto settings to install gen2 fork"*. Settings has an Install/Update button for it. |
 | **SwitchU fork 1.2.0g** *(optional)* | Interface 3 lets Breeze **show itself over the game by itself** when a breakpoint hits. Without it everything still works — you just press `HOME` yourself when the toast appears. |
 
 ### Workflow at a glance
@@ -334,7 +334,7 @@ Once the culprit is identified:
 | Symptom | What it usually is |
 |---|---|
 | No **Gen2 Action** button on the main menu | The gen2 fork is not installed. Settings → Install/Update. |
-| *"Please goto settings to install gen2 fork"* | The installed gen2 is older than v0.16. |
+| *"Please goto settings to install gen2 fork"* | The installed gen2 is not the version this Breeze needs. Install it from Settings, then restart the console. |
 | The game never stops | Nothing armed, or the filter excludes the access you are causing. The HUD line tells you what is armed; clear the filter and try again. |
 | It stops constantly | No filter on an address that is touched every frame — set a Break filter on the row you care about. |
 | Step or Continue seems to do nothing | You are acting on the wrong thread. Open **Threads** and pick the one whose `pc` is where you expect. |

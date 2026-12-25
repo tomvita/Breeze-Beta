@@ -181,7 +181,7 @@ As for money: **Cheats**, turn it on, save it to file.
 |---|---|
 | "Maps ready" missing | Build both maps first (IL2CPP map). |
 | "Class not loaded yet" or "has no slot yet" | The game has not used that class yet. Play a little further, then rebuild the field map. |
-| **Find chain** finds nothing | First check the name in the title: it may be a different object with the same value (a price instead of your money). Otherwise the object is reached through something Breeze does not walk yet (a dictionary, or more than three objects deep); use **Bookmark field** for this session, or the normal pointer search. |
+| **Find chain** finds nothing | First check the name in the title: it may be a different object with the same value (a price instead of your money). Otherwise the object is reached more than five objects deep (press **Deeper** to search further) or through something Breeze does not walk; use **Bookmark field** for this session, or the normal pointer search. |
 | The cheat changes nothing | Check it is switched on. For a cheat through a list, the name check may have failed: another save may order the list differently. Make the cheat again in that save. |
 | The value snaps back in the game | Some values are recalculated every frame from somewhere else. Look for the field the game reads, or use a code cheat: **Search maps** the method that changes it (for example `PlayerEnergyGameResSystem::Add`) and **Hook template**. |
 

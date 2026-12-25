@@ -59,7 +59,7 @@ Breeze uses a dual-panel interface for efficient navigation:
 ### Switching action views
 
 -   Press the configurable **Focused Actions key** (`L + ZR` by default) to open layout management.
--   **Switch action view** is the top-left and initially selected button. Use it to switch the previous menu between Focused and All Actions.
+-   **Switch view** is the top-left and initially selected button. Use it to switch the previous menu between Focused and All Actions.
 -   The manager itself is never filtered, so all management controls remain available.
 -   **Dynamic view** needs no layout: hold **ZL**, **ZR** or **ZL + ZR** to see the buttons of that shift key, and nothing to see the rest. Turn it on per menu with **Dynamic=ON/OFF** in the manager, or load the built-in **Dynamic** layout.
 -   Six built-in layouts come with Breeze: **Player**, **Beginner maker**, **Advanced maker**, **Engine tools**, **All** and **Dynamic**. Breeze asks which one to start with on first run; load another at any time with **Load layout**.
@@ -113,7 +113,7 @@ Breeze offers a comprehensive set of tools for cheat management, memory hacking,
     -   For a comprehensive guide on hardware watchpoint tracing and overlay integration, see the **[Break and Trace Guide (break and trace.md)](docs/break%20and%20trace.md)**.
 -   **Advanced ASM Workflow**:
     -   **Extract ASM**: Extract assembly code from existing cheats for analysis and modification.
-    -   **ASM Composer**: A dedicated IDE for writing and editing assembly, with templates for common hacks.
+    -   **Cheat composer** (ASM Composer before beta127.00): A dedicated IDE for writing and editing assembly, with templates for common hacks.
     -   **Easy Hack Automation**: Automatically generate common `LDR`/`STR` based cheats.
 -   **Auto-Update**:
     -   Automatically update the app and cheat database.
@@ -128,16 +128,16 @@ Breeze offers a comprehensive set of tools for cheat management, memory hacking,
 
 Breeze supports multiple methods to load cheats:
 
-1.  **Cheat URL List**: Breeze searches a list of URLs in a fixed order to find cheats if none are loaded. The process stops when a cheat is found. Pressing "Fetch Cheat" in the download menu cycles through the URLs.
+1.  **Cheat URL List**: Breeze searches a list of URLs in a fixed order to find cheats if none are loaded. The process stops when a cheat is found. Pressing **Get Cheat from url list** in the download menu cycles through the URLs.
 2.  **Cheat Database**: Breeze can use a local cheat database, which it will load automatically on launch if no cheats are active. To get the database, use the in-app downloader: **Download > Check for cheat database update > Install Cheat database update**. Alternatively, download `titles.zip` from the [NXCheatCode repository](https://github.com/tomvita/NXCheatCode/releases/latest) and place it in `sdmc:/switch/breeze/cheats/`.
 3.  **Manual Cheat Files**:
     -   **Atmosphere Path**: `sdmc:/atmosphere/contents/{titleid}/cheats/{buildid}.txt` (auto-loaded by CheatVM).
     -   **Breeze Path**: `sdmc:/switch/breeze/cheats/{titleid or title name}/{buildid}.txt` (load via **Load Cheats from File**).
-    -   **Custom Path**: Place any cheat file in `sdmc:/switch/breeze/cheats/` and load via **More > Any Cheats from breeze/cheats**.
+    -   **Custom Path**: Place any cheat file in the game's folder, `sdmc:/switch/breeze/cheats/{titleid or title name}/`, and load via **More > any cheats from Breeze's Game directory**.
 
 ### Combining and Customizing Cheats
 
--   **Combining Files**: Load one cheat file, then use **More > Choose individual cheats from breeze/cheats** to add more cheats from other files. Remember to save.
+-   **Combining Files**: Load one cheat file, then use **More > Choose individual cheats from Breeze's Game directory** to add more cheats from other files. Remember to save.
 -   **Editing Cheats**:
     -   Edit cheat names or values via **Edit Cheat**.
     -   Modify conditional keys with **Add/Remove Conditional Key**.
@@ -152,7 +152,7 @@ Breeze supports multiple methods to load cheats:
 
 -   **What is BID?**: A hash of the game code ensuring cheat compatibility. The cheatVM will only load cheats if the BID matches the running game.
 -   **Checking BID**: Use **Game Information** to view the BID of the running game.
--   **Using Mismatched BIDs**: It is risky to use cheats for a different BID. It may work if the game versions are similar, but it can also lead to crashes or save data corruption. Always back up saves before trying. Load mismatched cheats via **More > Any Cheats from breeze/cheats** (no BID check).
+-   **Using Mismatched BIDs**: It is risky to use cheats for a different BID. It may work if the game versions are similar, but it can also lead to crashes or save data corruption. Always back up saves before trying. Load mismatched cheats via **More > any cheats from Breeze's Game directory** (no BID check).
 
 ---
 
@@ -204,8 +204,8 @@ Both approaches modify game memory, but their method and reliability differ sign
 | Mode      | Description                      |
 |-----------|----------------------------------|
 | `==`      | Equal to value                   |
-| `*=`      | Equal to value in u32, f32, f64  |
-| `**=`     | Same as '*=' but allow +-1 exclusive |
+| `==*A`    | Equal to value in u32, f32, f64  |
+| `==**A`   | Same as `==*A`, but f32 and f64 may be up to 1 away |
 | `!=`      | Not equal to value               |
 | `>`       | Greater than value               |
 | `<`       | Less than value                  |
@@ -258,8 +258,8 @@ Breeze uses a file-based search system. Each search or diff creates a new file (
 ### ASM Hacks
 
 -   Modify game code to write desired values.
--   Permanent until the game is reloaded; requires an "off" code to revert changes.
--   Use **ASM Composer** to build hacks efficiently.
+-   The change stays in the game's code until the game is restarted or the original instruction is put back. In Breeze, turning such a cheat off takes two presses: after the first its row is green and the change is still in the game, the second puts the original back. With other cheat managers you need an "off" code.
+-   Use the **Cheat composer** (Edit Cheat) to build hacks efficiently.
 
 ---
 
@@ -276,7 +276,7 @@ Breeze now includes a powerful, streamlined workflow for creating and editing as
 ### Extracting and Editing ASM
 
 1.  **Extract ASM**: In the **Advance Cheat Menu**, select a cheat and use the **"Extract ASM"** button (found in the **Edit Cheat Menu**) to decompile it into a human-readable assembly file (`_extract.txt`). This automatically generates labels for memory addresses, making the code easy to relocate.
-2.  **Load into Composer**: Go to the **Asm Composer Menu** and use the **"Load extract"** button to open the `_extract.txt` file. The composer provides an IDE-like environment for editing the assembly. If there isn't an existing asm file **Extract ASM** would load it automatically. 
+2.  **Load into Composer**: Open the **Cheat composer** and use the **"Load extract"** button to open the `_extract.txt` file. The composer provides an IDE-like environment for editing the assembly. If there isn't an existing asm file **Extract ASM** would load it automatically. 
 3.  **Re-assemble**: Once your edits are complete, you can re-assemble the code back into a cheat using the **"Add ASM"** button in the **Edit Cheat Menu**.
 
 ### Type 0 Code Management
@@ -300,15 +300,16 @@ For better readability and management of `type 0` codes, the **Edit Cheat Menu**
 ### Array of Bytes (AOB) Scanning
 
 AOB scanning helps find code that has shifted after a game update.
--   **"Make AOB"**: Creates a file with an AOB pattern from a cheat created with "Add ASM".
--   **"Load AOB"**: Loads the pattern and starts a search. You can edit the pattern to remove lines that are likely to have changed.
+-   **Make AOB**: Creates a file with an AOB pattern for every ASM cheat it can.
+-   **AOB 2 cheat**: Searches for the pattern of one file you choose and makes a cheat from where it is found.
+-   **Load AOB**: Does the same for every `.aob` file in the game's folder. You can edit a file to remove lines that are likely to have changed.
 
 ### ASM Explorer
 
 For Unity IL2CPP games, **IL2CPP map** (`Y + ZR`) builds function names directly
-from live class data after **Search → Klass**. This enables Function Up and
+from live class data. This enables Function Up and
 Function Down without `dump.cs`. A class's Field View also provides **Methods**
-(`L + ZR`) to browse live method addresses and signatures. See the
+(`R + ZR`) to browse live method addresses and signatures. See the
 [Runtime IL2CPP Metadata guide](docs/il2cpp_runtime_metadata.md).
 
 -   **From a cheat**: Use the "Jump to ASM" button.
