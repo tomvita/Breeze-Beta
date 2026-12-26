@@ -16,36 +16,33 @@ Breeze can move (port) the cheats of the earlier build to the new one. It compar
 
 ## Before you update
 
-Once the update is installed, the old version is gone from the console and Breeze can no longer read it. Everything the move needs about the old version has to be saved **while the old version is still installed**. Breeze does this by itself, but only when the game has cheats in Breeze's game folder, and only if you give it time to finish.
+Once the update is installed, the old version is gone from the console and Breeze can no longer read it. Everything the move needs about the old version has to be saved **while the old version is still installed**. From beta129.13 you do this with one button, **Prepare update kit**, and Breeze does nothing about updates unless you press it. (Up to beta129.12 it ran by itself each time Breeze started: wait for the last two lines of Game Information there.)
 
 1. **Turn off automatic updates for the game** (or for the console) until this is done. An update installed in the background before Breeze has run the old version leaves nothing to move from.
 2. **Put the cheats in Breeze's game folder.** Breeze saves a build only when it has a cheat file there (`sdmc:/switch/breeze/cheats/<game>/<BID>.txt`, or a cheat source file). Cheats from Get Latest Cheat are saved there already. Cheats that only live in `atmosphere/contents/<TID>/cheats/` are not: open the Cheats screen and press **Write Cheat to file** (right stick down).
-3. **Start the game with the cheats, and open Breeze.** When Breeze attaches to the game it starts saving a copy of the build's code in the background (`codedump/main_<BID>.bin.gz`). On Toy Story 3 this takes about 3 seconds; on a large game it can take a minute. If you load cheats while it runs, the Cheats screen says *"Saving this build's code for after a game update (...). The cheats load when it is done."*
-4. **Wait until both are done before you close Breeze or the game.** Open **Main > Game Information** (Y) and press Up to go to the last two lines. They change as Breeze works:
+3. **Start the game, load a save, then open Breeze.** The names of the fields your pointer cheats go through are read from the running game, and on the title screen many of those pointers are still empty. The function map is fuller in play too: 63,130 classes against 52,998 on Teradea's title screen.
+4. **Open Main > Game Information (Y) and press Prepare update kit (-).** The line under the title shows how far it is. It runs in up to three steps:
 
-   | Line | While Breeze works | When it is done |
+   | Step | What it is | How long |
    | --- | --- | --- |
-   | code dump | `dumping Game-TS3.consumer.nss 60% (13 of 21 MB)` | `code dump: Game-TS3.consumer.nss 21 MB -> 8 MB in 2.8 s (...)` |
-   | update kit | `update kit: waiting for the code dump`, then `update kit: writing kit_<BID>.bin.gz` | `update kit: kit_<BID>.bin.gz written` |
+   | 1 | a copy of the game's code (`codedump/main_<BID>.bin.gz`) | 3 seconds on Toy Story 3, 12 seconds for 104 MB of code, 15 for 156 MB |
+   | 2 | on a Unity game without one, the function map: the old version's method names, which the move needs to find code the update rewrote and to tell a function from its identical copies | a few minutes: about 4 on Harvest Moon Echoes of Teradea |
+   | 3 | the kit, `kit_<BID>.bin.gz` | a few seconds |
 
-   **On a Unity game there is a third step**: the game's function map (the old version's method names, which the move needs to find code the update rewrote and to tell a function from its identical copies). Without it, a move of Harvest Moon Echoes of Teradea's cheats left 22 of 81 behind and marked 20 more "to check". How you get it depends on the SwitchU **Home toggle** (Settings):
+   You can use the rest of Breeze meanwhile. With the SwitchU Home toggle on **Overlay** you can also go back to the game; in the other modes stay in Breeze until it is done, because it does not run behind the game there. The button reads **Stop preparing** while it works. Closing Breeze or the game stops it too. A step that was finished is kept, and pressing the button again goes on from there.
 
-   - **Overlay:** Breeze builds it by itself, but only while it is behind the game, so press HOME to go back to the game and keep playing. It does not start while Breeze is on screen. The kit line says `update kit: the function map is built when you go back to the game`, then `update kit: building the function map first (... of ... classes)`. On Teradea it took about 4 minutes.
-   - **No restart, Fast restart, Off, or no SwitchU:** Breeze can't build it behind the game in these modes, and the kit line says `update kit: needs the function map: Unity > IL2CPP map > Build (X)`. Build it yourself: **Main > Unity > IL2CPP map** (X), then **Build** (X), and wait on that screen until it is done. You don't need to go back to the game.
-
-   Either way, when the map is done the kit is written again with the method names. If you close Breeze or the game before that, the map is started again the next time. The map is kept, so it is built only once per version.
-
-   On Toy Story 3 the copy took 3 seconds and the kit 5 more. Closing Breeze or the game while the copy is being made throws it away, and it starts again the next time.
-
-5. **On Unity and Unreal games, open Breeze while you are in play** (a save loaded), not on the title screen: when Breeze starts it records the names of the fields your pointer cheats go through, and on the title screen many of those pointers are still empty.
+   Without the function map, a move of Teradea's cheats left 22 of 81 behind and marked 20 more "to check".
+5. **Wait for the box that says the kit is ready.** Then you can update the game.
 
 ![Game Information's last two lines: the code copy is made and the update kit written](./images/cheatmove_00_code_saved.jpg)
 
-On a later start of the same version the lines say `code dump: this build is kept` and `update kit: kit_<BID>.bin.gz is up to date`: everything is saved, and you can update.
+(The picture is from an earlier version, where the first line was called `code dump`.) Whenever you open Game Information, its last two lines say how things stand. `code copy: this build is kept` and `update kit: kit_<BID>.bin.gz is up to date` mean everything is saved, and you can update. `update kit: not made` means you have not pressed the button for this version. `update kit: older than the cheats or maps here now` means the cheats have changed since: press it again, the code is not copied a second time.
 
-If the line says `code dump: no cheats for this build`, Breeze did not find a cheat file for this version in its game folder (step 2). Breeze keeps the copies of the last 2 versions of each game.
+**A reminder, if you want one:** turn on **Settings > Update kit reminder**. The Cheats screen then says so while this version has cheats and no kit. It is off unless you turn it on.
 
-If the old version's cheats are loaded when the copy is made, the code dump line starts with `N words under loaded cheats` (as in the screenshot) and is drawn small: the copy holds a few of the cheats' own changes, and the move treats those words as unknown. It still works. If the kit line says `update kit: not written (...)`, the reason is in the brackets.
+If the line says `update kit: none (no cheat file for this build)`, Breeze did not find a cheat file for this version in its game folder (step 2). Breeze keeps the copies of the last 2 versions of each game.
+
+You can prepare the kit with cheats on: when Breeze loads a cheat file, it remembers what the game had in the places the cheats write, and puts that in the copy. It can't know this for cheats that were on before Breeze saw them, such as cheats Atmosphere loaded. Then the code copy line starts with `N words under loaded cheats` (as in the screenshot) and is drawn small: the copy holds a few of the cheats' own changes, and the move treats those words as unknown. It still works. If the kit line says `update kit: not written (...)`, the reason is in the brackets.
 
 Share `kit_<BID>.bin.gz` with the cheat file (for example on MyNXCheats): with it, a player who never had the old version can move the cheats too.
 
@@ -167,7 +164,7 @@ A `make_cheat.ini` (see [Make Cheat Recipes](make%20cheat%20recipes.md)) can hol
 
 A console that never ran the old version has no saved copy of its code. An **update kit** carries what a move needs instead: the old build's cheat file, and for each address a cheat uses, the instructions around it in a form that can be compared but holds none of the game's code.
 
-- **Breeze writes the kit** of every build it saves code for, as `kit_<BID>.bin.gz` in the game folder. Share it with the cheat file.
+- **Prepare update kit** writes it as `kit_<BID>.bin.gz` in the game folder. Share it with the cheat file.
 - **Get Latest Cheat** looks in the game's folder of MyNXCheats. When there is no cheat file for your build but there is a kit of an earlier one, it downloads the kit and installs it: "Update kit installed: ZL+ZR+X moves its cheats to this build". Then do steps 1-4 above.
 - **By hand:** copy `kit_<old BID>.bin.gz` into the game folder (`sdmc:/switch/breeze/cheats/<game>/`) with FTP or an SD card reader, then open the Cheats screen. The kit is installed and the move offered as in step 1.
 

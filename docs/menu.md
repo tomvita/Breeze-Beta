@@ -1072,6 +1072,7 @@ Shows the running game's title, version, Title ID, Build ID and modules. From be
 | Segment Map | X | Opens the Segment Map. |
 | Code Cave Map | R | Opens the Code Cave Map. |
 | add dummy cheat | Y | Add a harmless placeholder cheat entry for the current game. This is mainly useful for initializing or testing cheat-list workflows when no ordinary cheat is present. |
+| Prepare update kit | - | From beta129.13. Saves what is needed to move this version's cheats after a game update: a copy of the game's code, a Unity game's function map, and the update kit. Press it **before** you update; nothing of it runs by itself. While it works the button reads **Stop preparing**. See **[Moving cheats after a game update](cheat%20move%20guide.md)**. |
 | Back | B | Return to the previous Breeze screen. Unsaved edits in the current tool may not be written automatically. |
 
 ## Segment Map
@@ -1229,6 +1230,7 @@ The settings menu allows users to configure various aspects of Breeze's behavior
 | Home toggle | (none) | Chooses what HOME does while Breeze and a game are open: Off, No restart, Fast restart or Overlay. |
 | Overlay pauses game | (none) | In Overlay mode, pauses the game while Breeze is shown. |
 | Breeze first | (none) | The console starts in Breeze, and HOME from a game returns to Breeze instead of the SwitchU menu. |
+| Update kit reminder=On/Off | (none) | From beta129.13. On: the Cheats screen says when this version of the game has cheats and no update kit. Off unless you turn it on. |
 | Export B8 only | (none) | Exports as text only the bookmarks that have B8 as their second offset. |
 | use_titlename2 | (none) | Uses the second title name for games that have one. |
 | enable_two_register | (none) | Toggles whether gen2 captures the data of one register, or the register-indirect address of code that uses two registers. |

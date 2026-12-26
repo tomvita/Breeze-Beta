@@ -1,5 +1,14 @@
 # Changelog
 
+## [Beta 129.13] - 2026-12-26
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.12; Breeze.nro changed. Use it with [Breeze Studio 0.32](https://github.com/tomvita/Breeze-Studio/releases/tag/0.32) (`pc_app.zip`, `pchost_0.9p.zip`, `emuhost_0.7m.zip`).
+- **Faster start:** Breeze no longer copies the game's code or makes an update kit by itself, and cheats load at once.
+- **Game Information > Prepare update kit** (`-`) does it when you want it. Press it **before** you update a game whose cheats you want moved. See the [guide](./docs/cheat%20move%20guide.md).
+- **The copy of the code** is right with cheats on: Breeze puts back what the loaded cheats replaced.
+- **Settings > Update kit reminder** (off by default): the Cheats screen says when the game has cheats but no kit.
+- **PC connect:** `cheatupdate prepare`, `state` and `stop`.
+
 ## [Beta 129.12] - 2026-12-25
 
 - Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.11; Breeze.nro changed. Use it with [Breeze Studio 0.30](https://github.com/tomvita/Breeze-Studio/releases/tag/0.30) (`pc_app.zip`, `pchost_0.9o.zip`, `emuhost_0.7m.zip`).
