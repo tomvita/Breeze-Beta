@@ -38,6 +38,8 @@ When Connect fails, the header says why and the Start tab says what to check:
 - **no answer from ...**: the IP is wrong (it can change after the router or the Switch restarts), the Switch is asleep or Breeze is closed, or the PC and the Switch are on different networks (a guest network, a VPN or a firewall).
 - **wrong code**: the code is wrong; the message says where the right one is shown.
 
+**System... (a Switch, when Connect fails):** the button appears next to Connect and reaches the console through the sys-ftp sysmodule, so it works while Breeze is not running. **HOME** presses the HOME button, which brings Breeze up when Breeze is set up as the HOME menu; then press Connect again. **Memory** shows how full each memory pool is: if HOME does not bring Breeze up and the applet pool has almost nothing free, only a reboot helps. There are also **Running title**, **Account**, **Terminate...**, **Reboot** and **Shut down**. It needs sys-ftp running and the Switch awake; the FTP port is 5001 until you change it in the window. While connected, the same window is under **System...** on the Screen tab.
+
 **A Studio is open already:** starting a second one says so first and lists the open windows with the host and game each is on. **Switch to it** brings the picked one to the front (double-click does the same); **Close it and open here** closes it as its X would (it may ask about its breaks and watches; answer there) and then opens the new one; **Open another** keeps both, for a Switch and a PC game at once; **Cancel** does nothing. To use the open Studio on another game, type the address in its header and press Connect. `python breeze_studio.py --new` opens another without asking (Windows only; elsewhere it never asks).
 
 ## The header
