@@ -110,6 +110,7 @@ operation answers `-ERR busy`.
 | `tap <x> <y>` | touches the screen there for two frames (1280x720), exactly as a finger would: Breeze's keyboard keys, rows, buttons. A tap on a menu button selects it; a second tap presses it |
 | `select <row>` | moves the list cursor |
 | `text <string>` | fills the open keyboard with the string and confirms it |
+| `type <keys>` | types into the open keyboard at its cursor, as a USB keyboard would: plain ASCII characters, and `\s` space, `\b` Backspace, `\d` Delete, `\l` `\r` cursor left / right, `\h` `\e` Home / End, `\n` Enter (OK), `\x` Esc (Cancel), `\\` a backslash. `type 12\b3\n` types 13 and confirms. Beta 129.14 on: `state`'s `keyboard` has `cursor` where it is there |
 | `cancel` | cancels the open keyboard |
 | `show` / `hide` | shows or hides the overlay over the game (HOME daemon interface 3+) |
 | `keys` | every action of the current menu with its programmed key, its custom-shortcut slot, the key in use, and actions whose keys collide |
@@ -1134,10 +1135,15 @@ The ip and code are remembered in `~/.breeze_pc.json`, so later it is just
   it uses `capture ahead`, except for the first frame after a command, so a
   press still shows at once; the encode limits it to about 9 fps with the game
   in front and 18 with Breeze's menus.
-- **Breeze's keyboard:** when Breeze opens its keyboard, a text box opens at
-  the bottom of the window with the keyboard's header and current text. Type,
-  then Enter sends it (`text`); Esc cancels. Watch the header: a number pad
-  reads digits as decimal.
+- **Breeze's keyboard:** when Breeze opens its keyboard, what is typed goes
+  into it (`type`), as from a USB keyboard on the Switch: Enter = OK, Esc =
+  Cancel, arrows, Home, End, Backspace and Delete edit. A text box also opens
+  at the bottom of the window, with the keyboard's header and current text, for
+  pasting: click it or press Tab, then Enter sends the whole line (`text`), Esc
+  cancels and Tab goes back. It takes keys only while the cursor is in it. The
+  window grows by its height, so the picture keeps its size. With
+  a Breeze older than beta129.14 the text box is the only way and gets the
+  cursor by itself. Watch the header: a number pad reads digits as decimal.
 - **Keys:** arrows = D-pad, Enter or A = A, Esc, Backspace or B = B, X, Y, L, R,
   Q = ZL, E = ZR, + and - = PLUS and MINUS, I J K O = right stick, S = LS,
   T = RS. Page Up / Page Down move the cursor 10 rows, Home / End to the first

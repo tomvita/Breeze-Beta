@@ -95,7 +95,7 @@ From top to bottom:
 | First row | **Show**, **Hide**, **Reset**, **Connect...**, the **Keys** box, the **fps** setting, **Multiple instances** and the status text. |
 | Second row | **Save redirect to SD**, **Save snapshot**, **Restore...**, **Stop game**, **Start game**, **Files...**, **Text view**, **Disassembler** and the save status. |
 | Third row | **Game input**, **Player**, **A/B by label**, **HOME**, **Screenshot**, **Album**, **Record** and the game input status. |
-| Text box | Appears only while Breeze's keyboard is open. |
+| Text box | Appears only while Breeze's keyboard is open, for pasting. The window grows to make room for it and shrinks back, so the screen keeps its size (not when the window is maximized). |
 | Bottom line | The connection status, or the list of keys. |
 
 The status text in the first row reads, for example, `normal | Main | 5.2 fps |`:
@@ -158,16 +158,20 @@ For any other combination, type it in the **Keys** box and press Enter, for exam
 
 ### Typing into Breeze's keyboard
 
-When Breeze opens its keyboard, a text box opens at the bottom of the app with the keyboard's title and the text it already holds:
+When Breeze opens its keyboard, just type: the keys go into it as if a USB keyboard were plugged into the Switch. **Enter** is OK, **Esc** is Cancel, and Left, Right, Home, End, Backspace and Delete edit the text.
+
+A text box also opens at the bottom of the app, with the keyboard's title and the text it already holds. Use it to paste something you copied in Windows, or to edit a whole line:
 
 ![Breeze's keyboard open, with the text box under the screen](./images/pcapp_04_keyboard.png)
 
-- Type or paste the text, then press **Enter** to send it. Breeze takes it as if it had been typed on the Switch and closes the keyboard.
-- Press **Esc** to cancel. The value is left as it was.
+- Click the box, or press **Tab**, to put the cursor in it. Only then does it take the keys. **Tab** again, or a click on Breeze's screen, goes back to typing in Breeze.
+- In the box, paste or type the text, then press **Enter** to send it. It replaces what Breeze's keyboard holds and closes the keyboard.
+- **Esc** cancels. The value is left as it was.
+- With a Breeze older than beta129.14, the box is the only way to type, and it gets the cursor by itself.
 - Read the title line: it names the input type. A decimal keyboard reads digits as decimal, a hex one as hex.
 - The keys of Breeze's keyboard can also be clicked with the mouse, which is how you change the format (HEX, DEC, FLT, STR, WSTR).
 
-While the keyboard is open the key mapping above is off, so letters go into the text box.
+While the keyboard is open the key mapping above is off, so letters are typed. This is also so with **Game input** ticked.
 
 ### Show, Hide and Reset
 
