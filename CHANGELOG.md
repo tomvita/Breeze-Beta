@@ -1,5 +1,12 @@
 # Changelog
 
+## [Beta 129.14] - 2026-12-27
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.13; Breeze.nro changed. Use it with [Breeze Studio 0.33](https://github.com/tomvita/Breeze-Studio/releases/tag/0.33) (`pc_app.zip`, `pchost_0.9p.zip`, `emuhost_0.7m.zip`).
+- **Fixed: HOME could stop opening Breeze until a reboot** when the Switch slept with Studio's virtual controller connected. Breeze gives the controller back before the HOME daemon closes it.
+- **PC connect:** `type <keys>` types into Breeze's keyboard; Studio's Screen tab uses it, see the [PC connect app](./docs/pc%20connect%20app.md).
+- **Lichii-breeze:** ready for its next version, which shows Breeze see-through over the game and takes the PC keyboard as Breeze's buttons.
+
 ## [Beta 129.13] - 2026-12-26
 
 - Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.12; Breeze.nro changed. Use it with [Breeze Studio 0.32](https://github.com/tomvita/Breeze-Studio/releases/tag/0.32) (`pc_app.zip`, `pchost_0.9p.zip`, `emuhost_0.7m.zip`).
