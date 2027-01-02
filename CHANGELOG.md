@@ -1,5 +1,11 @@
 # Changelog
 
+## [Beta 129.15] - 2027-01-02
+
+- Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.14; Breeze.nro changed. Use it with [Breeze Studio 0.34](https://github.com/tomvita/Breeze-Studio/releases/tag/0.34) (`pc_app.zip`, `pchost_0.9q.zip`, `emuhost_0.7n.zip`).
+- **Fixed: Breeze works with Atmosphere's own dmnt again**, without the gen2 fork. Cheats and memory stopped working there in every version since 121.02.
+- **PC connect:** `search next` takes `ba%`, the new RoughlyB of Breeze Studio 0.34.
+
 ## [Beta 129.14] - 2026-12-27
 
 - Same gen2 fork (v0.21), HOME daemon (SwitchU 1.2.0o) and sys-ftp as 129.13; Breeze.nro changed. Use it with [Breeze Studio 0.33](https://github.com/tomvita/Breeze-Studio/releases/tag/0.33) (`pc_app.zip`, `pchost_0.9p.zip`, `emuhost_0.7m.zip`).
